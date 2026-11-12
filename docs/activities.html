@@ -1,0 +1,973 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activities — Chieh-Ting Lin's Lab</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=GFS+Didot&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --teal:     #294752;
+  --teal-d:   #1a2f38;
+  --teal-l:   #3d6475;
+  --rose:     #A8535C;
+  --rose-l:   #c4717a;
+  --tuscany:  #C9A84C;
+  --tuscany-l:#e0c068;
+  --white:    #FFFFFF;
+  --off:      #F6F4F1;
+  --light:    #EBF0F2;
+  --ink:      #18282f;
+  --muted:    #6b8a92;
+  --border:   #d4e0e4;
+  --font-d:   'GFS Didot', 'Times New Roman', serif;
+  --font-b:   'Times New Roman', serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-b);color:var(--ink);background:var(--white);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── NAV ───────────────────────────────────────── */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  transition:background .35s,box-shadow .35s,padding .35s;
+  padding:0 64px; height:68px;
+  display:flex;align-items:center;
+}
+#navbar.scrolled{
+  background:rgba(255,255,255,0.96);
+  box-shadow:0 1px 0 var(--border);
+  backdrop-filter:blur(12px);
+}
+#navbar.dark-hero{ color:var(--white); }
+#navbar.dark-hero.scrolled{ color:var(--ink); }
+
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;max-width:1400px;margin:0 auto;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--font-d);font-size:16px;letter-spacing:.04em;
+  color:inherit;
+}
+.logo-ct{
+  font-size:19px;color:var(--rose);letter-spacing:.06em;font-weight:bold;
+}
+.logo-sep{
+  width:1px;height:20px;background:currentColor;opacity:.2;
+}
+.logo-lab{color:inherit;}
+
+.nav-links{
+  display:flex;gap:40px;list-style:none;
+}
+.nav-links a{
+  font-family:var(--font-b);font-size:12px;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:inherit;opacity:.75;transition:opacity .2s,color .2s;
+  position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1.5px;background:var(--rose);
+  transition:width .25s;
+}
+.nav-links a:hover{opacity:1;}
+.nav-links a:hover::after{ width:100%; }
+.nav-links a.active{ opacity:1;color:var(--rose); }
+.nav-links a.active::after{ width:100%;background:var(--rose); }
+
+.nav-burger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;
+}
+.nav-burger span{
+  display:block;width:24px;height:1.5px;background:currentColor;
+  transition:transform .25s,opacity .25s;
+}
+
+/* ── SCROLL REVEAL ─────────────────────────────── */
+.reveal{
+  opacity:0;transform:translateY(32px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),
+             transform .7s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible{ opacity:1;transform:translateY(0); }
+.reveal-left{
+  opacity:0;transform:translateX(-40px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),
+             transform .7s cubic-bezier(.22,1,.36,1);
+}
+.reveal-left.visible{ opacity:1;transform:translateX(0); }
+.reveal-right{
+  opacity:0;transform:translateX(40px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),
+             transform .7s cubic-bezier(.22,1,.36,1);
+}
+.reveal-right.visible{ opacity:1;transform:translateX(0); }
+
+.stagger-1{transition-delay:.08s}
+.stagger-2{transition-delay:.16s}
+.stagger-3{transition-delay:.24s}
+.stagger-4{transition-delay:.32s}
+.stagger-5{transition-delay:.40s}
+.stagger-6{transition-delay:.48s}
+
+/* ── SECTION SHELL ─────────────────────────────── */
+.section{padding:100px 64px;}
+.section-alt{background:var(--off);}
+.section-dark{background:var(--teal);}
+.section-inner{max-width:1200px;margin:0 auto;}
+
+.eyebrow{
+  font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:14px;display:block;
+}
+.eyebrow.light{color:var(--tuscany);}
+.sec-title{
+  font-family:var(--font-d);
+  font-size:clamp(30px,3.5vw,46px);
+  color:var(--teal);line-height:1.1;margin-bottom:18px;
+}
+.sec-title.light{color:var(--white);}
+.sec-rule{
+  width:40px;height:2px;background:var(--tuscany);margin-bottom:56px;
+}
+
+/* ── PLACEHOLDER IMG ───────────────────────────── */
+.ph{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;
+  background:var(--light);border:1px solid var(--border);
+  color:var(--muted);font-size:11px;letter-spacing:.15em;
+  text-transform:uppercase;
+}
+.ph-icon{font-size:28px;opacity:.3;}
+
+/* ── FOOTER ────────────────────────────────────── */
+footer{
+  background:var(--ink);
+  padding:72px 64px 0;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:48px;max-width:1200px;margin:0 auto;
+  padding-bottom:56px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.footer-logo{
+  font-family:var(--font-d);font-size:19px;
+  color:var(--white);margin-bottom:14px;
+}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.4);line-height:1.8;margin-bottom:12px;}
+.footer-address{font-size:12px;color:rgba(255,255,255,.25);line-height:1.8;}
+.footer-heading{
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:18px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.4);transition:color .2s;}
+.footer-links li{font-size:13px;color:rgba(255,255,255,.4);}
+.footer-links a:hover{color:var(--white);}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;
+  font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.06em;
+}
+.footer-tuscany{color:var(--tuscany);opacity:.5;}
+
+/* ── SHARED JS ─────────────────────────────────── */
+
+
+.page-hero{
+  margin-top:68px;background:var(--teal);
+  padding:80px 64px 72px;position:relative;overflow:hidden;
+}
+.page-hero::after{
+  content:'LIFE';position:absolute;
+  right:-20px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-d);font-size:220px;
+  color:rgba(255,255,255,.04);line-height:1;pointer-events:none;
+}
+.page-hero-inner{max-width:1200px;margin:0 auto;}
+.page-hero-eyebrow{
+  font-size:10px;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--tuscany);margin-bottom:16px;
+}
+.page-hero-title{
+  font-family:var(--font-d);
+  font-size:clamp(42px,6vw,72px);
+  color:var(--white);line-height:1.05;
+}
+.page-hero-sub{
+  font-size:15px;color:rgba(255,255,255,.45);
+  margin-top:16px;max-width:520px;line-height:1.7;
+}
+
+/* Section tabs / anchors */
+.act-nav{
+  position:sticky;top:68px;z-index:50;
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:0 64px;
+}
+.act-nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;gap:0;
+}
+.act-nav-tab{
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:18px 28px;color:var(--muted);
+  border-bottom:2px solid transparent;
+  cursor:pointer;transition:color .2s,border-color .2s;
+  text-decoration:none;display:block;
+}
+.act-nav-tab:hover{color:var(--teal);}
+.act-nav-tab.on{color:var(--rose);border-bottom-color:var(--rose);}
+
+/* Activity section shell */
+.act-section{padding:80px 64px;}
+.act-section.alt{background:var(--off);}
+.act-section.dark{background:var(--teal);}
+.act-inner{max-width:1200px;margin:0 auto;}
+
+.act-eyebrow{
+  display:flex;align-items:center;gap:16px;margin-bottom:12px;
+}
+.act-num{
+  font-family:var(--font-d);font-size:56px;
+  color:var(--border);line-height:1;
+}
+.act-label{
+  font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);
+}
+.act-title{
+  font-family:var(--font-d);font-size:clamp(28px,4vw,42px);
+  color:var(--teal);margin-bottom:16px;
+}
+.act-title.light{color:var(--white);}
+.act-rule{width:36px;height:2px;background:var(--tuscany);margin-bottom:40px;}
+.act-intro{
+  font-size:15px;color:var(--muted);line-height:1.85;
+  max-width:680px;margin-bottom:48px;
+}
+.act-intro.light{color:rgba(255,255,255,.6);}
+
+/* Gallery grid */
+.gallery-masonry{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+}
+.gallery-cell{
+  background:var(--light);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;border:1px solid var(--border);
+  overflow:hidden;position:relative;
+  cursor:pointer;
+  aspect-ratio:4/3;
+}
+.gallery-cell::after{
+  content:'';position:absolute;inset:0;
+  background:var(--teal);opacity:0;
+  transition:opacity .3s;
+}
+.gallery-cell:hover::after{opacity:.08;}
+.gallery-cell.tall{grid-row:span 2;aspect-ratio:3/4;}
+.gallery-cell.wide{grid-column:span 2;aspect-ratio:8/3;}
+.gallery-masonry img{object-fit:contain!important;}
+.gallery-ph{
+  width:100%;height:100%;min-height:180px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+}
+.gallery-ph.tall-inner{min-height:363px;}
+.gallery-ph-icon{font-size:28px;opacity:.2;}
+.gallery-ph-label{
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+
+/* Event timeline (for conferences) */
+.conf-list{display:flex;flex-direction:column;gap:0;}
+.conf-item{
+  display:grid;grid-template-columns:100px 48px 1fr;
+  gap:0;align-items:start;padding:32px 0;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  transition:background .2s;
+}
+.conf-item:hover{
+  background:rgba(255,255,255,.03);
+  margin:0 -32px;padding:32px 32px;
+}
+.conf-year{
+  font-family:var(--font-d);font-size:13px;
+  color:var(--tuscany);padding-top:4px;
+}
+.conf-dot-col{
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:6px;
+}
+.conf-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--rose);flex-shrink:0;
+}
+.conf-line{
+  width:1px;flex:1;min-height:40px;
+  background:rgba(255,255,255,.08);margin-top:6px;
+}
+.conf-item:last-child .conf-line{display:none;}
+.conf-title{
+  font-family:var(--font-d);font-size:18px;
+  color:var(--white);margin-bottom:6px;line-height:1.3;
+}
+.conf-meta{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px;}
+.conf-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.conf-tag{
+  font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  padding:3px 10px;border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.4);
+}
+
+/* International exchange cards */
+.exchange-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:32px;
+}
+.exchange-card{
+  border:1px solid var(--border);overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.exchange-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(41,71,82,.1);
+}
+.exchange-ph{
+  width:100%;aspect-ratio:16/9;
+  background:var(--light);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.exchange-body{padding:24px 28px;}
+.exchange-flag{font-size:28px;margin-bottom:10px;}
+.exchange-title{
+  font-family:var(--font-d);font-size:20px;
+  color:var(--teal);margin-bottom:8px;
+}
+.exchange-desc{font-size:13px;color:var(--muted);line-height:1.75;}
+.exchange-meta{
+  margin-top:14px;font-size:11px;color:var(--rose);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+
+/* International visit cards */
+.visit-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+}
+.visit-card{
+  background:var(--white);border:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.visit-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(41,71,82,.1);
+}
+.visit-photo{
+  aspect-ratio:4/3;background:var(--light);
+  border-bottom:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  overflow:hidden;
+}
+.visit-photo img{width:100%;height:100%;object-fit:cover;}
+.visit-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;}
+.visit-place{
+  font-size:10px;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:8px;
+}
+.visit-name{
+  font-family:var(--font-d);font-size:20px;
+  color:var(--teal);line-height:1.3;margin-bottom:10px;
+}
+.visit-card{cursor:pointer;}
+.visit-date{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--border);
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tuscany);
+}
+
+/* ── GALLERY CAPTION OVERLAY ───────────────── */
+.gallery-caption{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  padding:28px 12px 10px;
+  background:linear-gradient(transparent,rgba(24,40,47,.75));
+  color:rgba(255,255,255,.9);
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.gallery-cell:hover .gallery-caption{opacity:1;}
+
+/* ── PHOTO LIGHTBOX ─────────────────────────── */
+.photo-backdrop{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(12,20,25,.92);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.photo-backdrop.open{opacity:1;pointer-events:all;}
+.photo-lbox{text-align:center;max-width:92vw;}
+.photo-lbox img{max-height:78vh;max-width:88vw;object-fit:contain;display:block;margin:0 auto;}
+.photo-lbox-ph{
+  width:min(520px,80vw);aspect-ratio:4/3;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+}
+.photo-lbox-ph .gallery-ph-icon{font-size:48px;opacity:.15;}
+.photo-lbox-title{
+  margin-top:14px;color:rgba(255,255,255,.55);
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+}
+.lb-close{
+  position:fixed;top:18px;right:24px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.5);width:38px;height:38px;
+  font-size:18px;cursor:pointer;z-index:901;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s;
+}
+.lb-close:hover{background:rgba(255,255,255,.14);color:var(--white);}
+
+/* ── CONFERENCE MODAL ───────────────────────── */
+.cmod-backdrop{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(12,20,25,.88);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.cmod-backdrop.open{opacity:1;pointer-events:all;}
+.cmod{
+  background:#1a2f38;width:min(660px,95vw);
+  max-height:90vh;overflow-y:auto;position:relative;
+}
+.cmod-img{
+  width:100%;aspect-ratio:16/9;overflow:hidden;
+  background:rgba(255,255,255,.04);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+}
+.cmod-img img{width:100%;height:100%;object-fit:cover;}
+.cmod-body{padding:28px 32px 34px;}
+.cmod-yr{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--tuscany);margin-bottom:8px;}
+.cmod-ttl{font-family:var(--font-d);font-size:clamp(16px,2.5vw,22px);color:var(--white);margin-bottom:8px;line-height:1.3;}
+.cmod-mt{font-size:12px;color:rgba(255,255,255,.35);margin-bottom:14px;}
+.cmod-tgs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.cmod-tg{font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.4);}
+.cmod-ds{font-size:13px;color:rgba(255,255,255,.52);line-height:1.85;}
+.cmod-close{
+  position:absolute;top:12px;right:12px;
+  background:rgba(255,255,255,.08);border:none;
+  color:rgba(255,255,255,.5);
+  width:34px;height:34px;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s;
+}
+.cmod-close:hover{background:rgba(255,255,255,.15);color:var(--white);}
+.conf-item{cursor:pointer;}
+.conf-item:hover .conf-title{color:var(--tuscany-l,#e0c068);}
+.conf-detail-hint{
+  font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.2);margin-top:8px;transition:color .2s;
+}
+.conf-item:hover .conf-detail-hint{color:var(--tuscany);}
+
+/* ── EXCHANGE MODAL ─────────────────────────── */
+.exch-backdrop{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(12,20,25,.92);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.exch-backdrop.open{opacity:1;pointer-events:all;}
+.exch-modal{
+  background:var(--white);width:min(720px,95vw);
+  max-height:90vh;overflow-y:auto;position:relative;
+}
+.exch-photos{display:grid;gap:3px;}
+.exch-photos.count-2{grid-template-columns:1fr 1fr;}
+.exch-photos.count-3{grid-template-columns:1fr 1fr 1fr;}
+.exch-photos.count-4{grid-template-columns:1fr 1fr;}
+.exch-photos.count-5,.exch-photos.count-6{grid-template-columns:1fr 1fr 1fr;}
+.exch-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+.exch-info{padding:20px 24px 24px;}
+.exch-modal-date{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:6px;}
+.exch-modal-name{font-family:var(--font-d);font-size:22px;color:var(--teal);margin-bottom:4px;}
+.exch-modal-from{font-size:13px;color:var(--muted);line-height:1.6;}
+.exch-close{
+  position:absolute;top:12px;right:12px;z-index:1;
+  background:rgba(0,0,0,.25);border:none;color:var(--white);
+  width:34px;height:34px;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.exch-close:hover{background:rgba(0,0,0,.45);}
+.exchange-card{cursor:pointer;}
+
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="activities">
+
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-ct">C·T</span>
+      <span class="logo-sep"></span>
+      <span class="logo-lab">Lin's Lab</span>
+    </a>
+    <button class="nav-burger" onclick="toggleMobile()" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html"        data-page="home">Home</a></li>
+      <li><a href="team.html"         data-page="team">Team</a></li>
+      <li><a href="instruments.html"  data-page="instruments">Instruments</a></li>
+      <li><a href="publications.html" data-page="publications">Publications</a></li>
+      <li><a href="news.html"         data-page="news">News</a></li>
+      <li><a href="activities.html"   data-page="activities">Activities</a></li>
+      <li><a href="contact.html"      data-page="contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-hero-eyebrow reveal">Lab Culture</div>
+    <h1 class="page-hero-title reveal stagger-1">Activities</h1>
+    <p class="page-hero-sub reveal stagger-2">
+      Science thrives in community. Beyond the lab bench, we build bonds
+      through shared meals, cultural exchange, and international collaboration.
+    </p>
+  </div>
+</div>
+
+<!-- Sticky sub-nav -->
+<nav class="act-nav">
+  <div class="act-nav-inner">
+    <a class="act-nav-tab on" href="#outings">Outings &amp; Gatherings</a>
+    <a class="act-nav-tab" href="#exchange">International Exchange</a>
+    <a class="act-nav-tab" href="#visits">Visits Abroad</a>
+    <a class="act-nav-tab" href="#conferences">Conferences</a>
+  </div>
+</nav>
+
+<!-- ① Lab Outings & Gatherings -->
+<div class="act-section" id="outings">
+  <div class="act-inner">
+    <div class="act-eyebrow reveal">
+      <span class="act-num">01</span>
+      <div>
+        <div class="act-label">Lab Culture</div>
+      </div>
+    </div>
+    <h2 class="act-title reveal">Outings &amp; Gatherings</h2>
+    <div class="act-rule reveal"></div>
+    <p class="act-intro reveal">
+      We believe that a strong team is built outside the lab as much as inside it.
+      From hotpot dinners to weekend hikes, our regular outings are a chance to
+      recharge, celebrate milestones, and strengthen the friendships that make
+      research enjoyable.
+    </p>
+
+    <div class="gallery-masonry" id="outingGrid"><!-- 由 data/activities.js 產生，內容請改 content/activities.md -->
+    </div>
+  </div>
+</div>
+
+<!-- ② International Exchange -->
+<div class="act-section alt" id="exchange">
+  <div class="act-inner">
+    <div class="act-eyebrow reveal">
+      <span class="act-num" style="color:var(--border)">02</span>
+      <div>
+        <div class="act-label">Global Connections</div>
+      </div>
+    </div>
+    <h2 class="act-title reveal">International Student Exchange</h2>
+    <div class="act-rule reveal"></div>
+    <p class="act-intro reveal">
+      We actively host visiting researchers and exchange students from partner
+      institutions worldwide. These collaborations enrich our scientific culture,
+      broaden research perspectives, and forge lasting international networks.
+    </p>
+
+    <div class="exchange-grid" id="exchGrid">
+      <!-- 訪客卡片由 data/activities.js 產生；下面的 Join Us 卡片是固定的 -->
+      <div class="exchange-card reveal stagger-4" onclick="window.open('https://iipp.stpi.niar.org.tw/','_blank')" style="cursor:pointer;">
+        <div class="exchange-ph" style="padding:0;overflow:hidden;background:#18303c;">
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+            <rect width="360" height="200" fill="#18303c"/>
+            <line x1="0" y1="100" x2="360" y2="100" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+            <line x1="90" y1="0" x2="90" y2="200" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+            <line x1="180" y1="0" x2="180" y2="200" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+            <line x1="270" y1="0" x2="270" y2="200" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+            <!-- North America -->
+            <path d="M30,16 C52,10 80,14 90,28 C98,44 96,66 80,82 C65,92 46,90 34,78 C20,62 22,40 30,16Z" fill="#2d5568"/>
+            <!-- South America -->
+            <path d="M72,106 C86,100 106,106 112,122 C118,142 112,164 96,170 C82,172 70,160 66,144 C62,126 66,112 72,106Z" fill="#2d5568"/>
+            <!-- Greenland -->
+            <ellipse cx="136" cy="20" rx="14" ry="10" fill="#2d5568"/>
+            <!-- Europe -->
+            <path d="M155,20 C168,14 186,18 192,30 C196,42 190,56 178,60 C165,62 154,52 152,40 C150,30 153,24 155,20Z" fill="#2d5568"/>
+            <!-- Africa -->
+            <path d="M158,64 C172,58 192,64 197,80 C202,98 198,124 186,136 C174,144 162,138 156,122 C150,106 148,84 158,64Z" fill="#2d5568"/>
+            <!-- Asia -->
+            <path d="M196,14 C228,8 284,10 320,26 C336,40 336,64 320,80 C302,92 266,92 240,82 C218,72 198,56 194,38 C192,28 194,18 196,14Z" fill="#2d5568"/>
+            <!-- India -->
+            <path d="M228,90 C238,86 252,92 254,108 C254,118 244,122 234,116 C226,110 224,98 228,90Z" fill="#2d5568"/>
+            <!-- SE Asia / Indonesia -->
+            <ellipse cx="272" cy="100" rx="12" ry="7" fill="#2d5568"/>
+            <circle cx="292" cy="110" r="6" fill="#2d5568"/>
+            <!-- Australia -->
+            <path d="M292,122 C314,116 338,124 344,140 C348,156 338,168 320,168 C302,168 290,156 288,140 C286,130 290,124 292,122Z" fill="#2d5568"/>
+            <!-- Antarctica -->
+            <path d="M90,184 C140,178 220,178 270,184 L272,198 L88,198Z" fill="#2d5568" opacity="0.6"/>
+            <!-- Taiwan highlight -->
+            <circle cx="301" cy="74" r="5" fill="#C9A84C" opacity="0.9"/>
+            <circle cx="301" cy="74" r="9" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+            <circle cx="301" cy="74" r="14" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.2"/>
+          </svg>
+        </div>
+        <div class="exchange-body">
+          <div class="exchange-title">Join Us as a Visiting Researcher</div>
+          <p class="exchange-desc">Interested in a short-term visit or exchange? Check out the programme for more details on international exchange opportunities.</p>
+          <div class="exchange-meta" style="color:var(--rose);">Visit the Programme →</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ③ International Visits -->
+<div class="act-section" id="visits">
+  <div class="act-inner">
+    <div class="act-eyebrow reveal">
+      <span class="act-num">03</span>
+      <div>
+        <div class="act-label">Going Abroad</div>
+      </div>
+    </div>
+    <h2 class="act-title reveal">International Visits</h2>
+    <div class="act-rule reveal"></div>
+    <p class="act-intro reveal">
+      Our members travel to partner institutions abroad to tour their facilities,
+      exchange ideas with fellow researchers, and lay the groundwork for future
+      collaboration.
+    </p>
+
+    <div class="visit-grid" id="visitGrid"><!-- 由 data/activities.js 產生 -->
+    </div>
+  </div>
+</div>
+
+<!-- ④ Conferences -->
+<div class="act-section dark" id="conferences">
+  <div class="act-inner">
+    <div class="act-eyebrow reveal">
+      <span class="act-num" style="color:rgba(255,255,255,.08)">04</span>
+      <div>
+        <div class="act-label" style="color:var(--tuscany)">International Presence</div>
+      </div>
+    </div>
+    <h2 class="act-title light reveal">Conferences &amp; Symposia</h2>
+    <div class="act-rule reveal"></div>
+    <p class="act-intro light reveal">
+      Our group regularly presents at leading international conferences in
+      photovoltaics, materials science, and electrochemistry — sharing our
+      findings and engaging with the global research community.
+    </p>
+
+    <div class="conf-list" id="confList"><!-- 由 data/activities.js 產生 -->
+    </div>
+
+  </div>
+</div>
+
+<!-- Exchange Modal -->
+<div id="exchBackdrop" class="exch-backdrop" onclick="closeExchEv(event)">
+  <div class="exch-modal">
+    <button class="exch-close" onclick="closeExch()">✕</button>
+    <div class="exch-photos" id="exchPhotos"></div>
+    <div class="exch-info">
+      <div class="exch-modal-date" id="exchDate"></div>
+      <div class="exch-modal-name" id="exchName"></div>
+      <div class="exch-modal-from" id="exchFrom"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Lightbox -->
+<div id="photoBackdrop" class="photo-backdrop" onclick="closePhotoEv(event)">
+  <button class="lb-close" onclick="closePhoto()">✕</button>
+  <div class="photo-lbox">
+    <img id="lboxImg" src="" alt="" style="display:none;">
+    <div id="lboxPh" class="photo-lbox-ph">
+      <span class="gallery-ph-icon">📷</span>
+    </div>
+    <div class="photo-lbox-title" id="lboxTitle"></div>
+  </div>
+</div>
+
+<!-- Conference Detail Modal -->
+<div id="confBackdrop" class="cmod-backdrop" onclick="closeConfEv(event)">
+  <div class="cmod">
+    <button class="cmod-close" onclick="closeConf()">✕</button>
+    <div class="cmod-img" id="cmodImg">
+      <span class="gallery-ph-icon" style="font-size:36px;opacity:.15">📸</span>
+    </div>
+    <div class="cmod-body">
+      <div class="cmod-yr" id="cmodYr"></div>
+      <div class="cmod-ttl" id="cmodTtl"></div>
+      <div class="cmod-mt" id="cmodMt"></div>
+      <div class="cmod-tgs" id="cmodTgs"></div>
+      <div class="cmod-ds" id="cmodDs"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Sticky tab highlight on scroll
+const tabs = document.querySelectorAll('.act-nav-tab');
+const sects = ['outings','exchange','visits','conferences'].map(id=>document.getElementById(id));
+window.addEventListener('scroll',()=>{
+  let cur = 0;
+  sects.forEach((s,i)=>{ if(window.scrollY >= s.offsetTop-120) cur=i; });
+  tabs.forEach(t=>t.classList.remove('on'));
+  tabs[cur].classList.add('on');
+},{passive:true});
+</script>
+
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <div class="footer-logo">Chieh-Ting Lin's Lab</div>
+      <p class="footer-tagline">Optoelectronic Materials and Photochemistry<br>National Chung Hsing University</p>
+      <p class="footer-address">145 Xingda Rd., South District<br>Taichung 40227, Taiwan</p>
+    </div>
+    <div>
+      <div class="footer-heading">Pages</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Research</div>
+      <ul class="footer-links">
+        <li>Perovskite Solar Cells</li>
+        <li>Organic Photovoltaics</li>
+        <li>Large-Area Fabrication</li>
+        <li>Photophysical Characterisation</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:c.lin15@nchu.edu.tw">c.lin15@nchu.edu.tw</a></li>
+        <li><a href="#">886-4-22854724 #811</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>©2025 Chieh-Ting Lin's Lab, NCHU</span>
+    <span class="footer-tuscany">Advancing photovoltaic science</span>
+  </div>
+</footer>
+
+<script src="data/activities.js"></script>
+<script>
+// ── 由 window.ACTIVITIES 畫出各區塊（資料來源：content/activities.md → optimize）──
+const ACT = window.ACTIVITIES || {outings:[], exchange:[], visits:[], conferences:[]};
+const actEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const actImg = (p, sizes, style) =>
+  `<img src="${p.img}-800.webp" srcset="${p.img}-800.webp 800w, ${p.img}-1600.webp 1600w" sizes="${sizes}" alt="" loading="lazy"${style ? ` style="${style}"` : ''}>`;
+const actMeta = d => d.date ? `${actEsc(d.date.long)} · View Photos →` : 'View Photos →';
+
+(function renderActivities(){
+  document.getElementById('outingGrid').innerHTML = ACT.outings.map((o, i) => `
+      <div class="gallery-cell${o.layout ? ' ' + o.layout : ''} reveal stagger-${i % 3 + 1}" onclick="openOuting(${i})">
+        ${actImg(o, '(max-width: 600px) 100vw, 33vw', 'width:100%;height:100%;object-fit:cover;')}
+        <div class="gallery-caption">${actEsc(o.title)} · ${actEsc(o.date.ym)}</div>
+      </div>`).join('');
+
+  document.getElementById('exchGrid').insertAdjacentHTML('afterbegin', ACT.exchange.map((d, i) => `
+      <div class="exchange-card reveal stagger-${i % 4 + 1}" onclick="openExch('${d.id}')">
+        <div class="exchange-ph" style="padding:0;overflow:hidden;">
+          ${actImg(d.photos[0], '(max-width: 600px) 100vw, 400px', 'width:100%;height:100%;object-fit:cover;')}
+        </div>
+        <div class="exchange-body">
+          <div class="exchange-title">${actEsc(d.name)}</div>
+          <p class="exchange-desc">${actEsc(d.desc)}</p>
+          <div class="exchange-meta">${actMeta(d)}</div>
+        </div>
+      </div>`).join(''));
+
+  document.getElementById('visitGrid').innerHTML = ACT.visits.map((d, i) => `
+      <div class="visit-card reveal stagger-${i % 3 + 1}" onclick="openExch('${d.id}')">
+        <div class="visit-photo">${actImg(d.photos[0], '(max-width: 600px) 100vw, 400px')}</div>
+        <div class="visit-body">
+          <div class="visit-place">${actEsc(d.frm)}</div>
+          <div class="visit-name">${actEsc(d.name)}</div>
+          <div class="visit-date">${actMeta(d)}</div>
+        </div>
+      </div>`).join('');
+
+  document.getElementById('confList').innerHTML = ACT.conferences.map((c, i) => `
+      <div class="conf-item reveal${i ? ' stagger-' + Math.min(i, 6) : ''}" onclick="openConf(${i})">
+        <div class="conf-year">${actEsc(c.date.year)}</div>
+        <div class="conf-dot-col"><div class="conf-dot"></div><div class="conf-line"></div></div>
+        <div>
+          <div class="conf-title">${actEsc(c.title)}</div>
+          <div class="conf-meta">${actEsc([c.place, c.date.long].filter(Boolean).join(' · '))}</div>
+          <div class="conf-tags">${c.tags.map(t => `<span class="conf-tag">${actEsc(t)}</span>`).join('')}</div>
+          <div class="conf-detail-hint">▸ View Details</div>
+        </div>
+      </div>`).join('');
+})();
+</script>
+
+<script>
+// Nav scroll state
+const navbar = document.getElementById('navbar');
+const isDark = navbar.classList.contains('dark-hero');
+function onScroll(){
+  if(window.scrollY > 40){
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// Active nav link
+const page = document.body.dataset.page;
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  if(a.dataset.page===page) a.classList.add('active');
+});
+
+// Mobile menu
+function toggleMobile(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Scroll reveal
+const ro = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
+
+// ── Photo Lightbox ──────────────────────────────────────────
+function openPhoto(title, src) {
+  document.getElementById('lboxTitle').textContent = title;
+  const img = document.getElementById('lboxImg');
+  const ph  = document.getElementById('lboxPh');
+  if (src) {
+    img.src = src;
+    img.style.display = 'block';
+    ph.style.display  = 'none';
+  } else {
+    img.style.display = 'none';
+    ph.style.display  = 'flex';
+  }
+  document.getElementById('photoBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePhotoEv(e) {
+  if (e.target === document.getElementById('photoBackdrop')) closePhoto();
+}
+function closePhoto() {
+  document.getElementById('photoBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── Outings Lightbox ────────────────────────────────────────
+function openOuting(i) {
+  const o = ACT.outings[i];
+  openPhoto(`${o.title} · ${o.date.ym}`, `${o.img}-1600.webp`);
+}
+
+// ── Conference Modal ────────────────────────────────────────
+function openConf(i) {
+  const d = ACT.conferences[i];
+  if (!d) return;
+  document.getElementById('cmodYr').textContent  = d.date.ym;
+  document.getElementById('cmodTtl').textContent = d.title;
+  document.getElementById('cmodMt').textContent  = [d.place, d.date.long].filter(Boolean).join(' · ');
+  document.getElementById('cmodDs').textContent  = d.desc;
+  document.getElementById('cmodTgs').innerHTML   = d.tags.map(t=>`<span class="cmod-tg">${actEsc(t)}</span>`).join('');
+  const imgEl = document.getElementById('cmodImg');
+  if (d.photos.length > 0) {
+    imgEl.style.flexDirection = d.photos.length > 1 ? 'row' : 'column';
+    imgEl.style.gap = d.photos.length > 1 ? '3px' : '8px';
+    imgEl.innerHTML = d.photos.map(p =>
+      `<img src="${p.img}-1600.webp" alt="${actEsc(d.title)}" style="flex:1;min-width:0;height:100%;object-fit:cover;">`
+    ).join('');
+  } else {
+    imgEl.style.flexDirection = 'column';
+    imgEl.innerHTML = `<span class="gallery-ph-icon" style="font-size:36px;opacity:.15">📸</span>`;
+  }
+  document.getElementById('confBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeConfEv(e) {
+  if (e.target === document.getElementById('confBackdrop')) closeConf();
+}
+function closeConf() {
+  document.getElementById('confBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── Exchange / Visits Modal（共用）──────────────────────────
+function openExch(id) {
+  const d = ACT.exchange.concat(ACT.visits).find(x => x.id === id);
+  if (!d) return;
+  document.getElementById('exchDate').textContent = d.date ? d.date.long : '';
+  document.getElementById('exchName').textContent = d.name;
+  document.getElementById('exchFrom').textContent = d.frm;
+  const photosEl = document.getElementById('exchPhotos');
+  photosEl.className = `exch-photos count-${Math.min(d.photos.length, 6)}`;
+  photosEl.innerHTML = d.photos.map(p => `<img src="${p.img}-1600.webp" alt="${actEsc(d.name)}">`).join('');
+  document.getElementById('exchBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeExchEv(e) {
+  if (e.target === document.getElementById('exchBackdrop')) closeExch();
+}
+function closeExch() {
+  document.getElementById('exchBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closePhoto(); closeConf(); closeExch(); }
+});
+</script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

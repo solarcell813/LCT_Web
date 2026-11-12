@@ -1,0 +1,956 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="iGlwIK-Civ9W7sBcXnpqESesQ024BtA1RQLdNPm16JE" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Chieh-Ting Lin's Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#294752;--teal-d:#1a2f38;--teal-l:#3d6475;
+  --rose:#A8535C;--rose-l:#c4717a;
+  --tuscany:#C9A84C;--tuscany-l:#e0c068;
+  --white:#FFFFFF;--off:#F6F4F1;--light:#EBF0F2;
+  --ink:#18282f;--muted:#6b8a92;--border:#d4e0e4;
+  --font-d:'GFS Didot','Times New Roman',serif;
+  --font-b:'Times New Roman',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);color:var(--ink);background:var(--white);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── NAV ── */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 64px;height:68px;display:flex;align-items:center;
+  transition:background .35s,box-shadow .35s;
+}
+#navbar.scrolled{
+  background:rgba(255,255,255,.96);
+  box-shadow:0 1px 0 var(--border);
+  backdrop-filter:blur(12px);
+}
+#navbar.dark-hero{color:var(--white);}
+#navbar.dark-hero.scrolled{color:var(--ink);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1400px;margin:0 auto;}
+.nav-logo{display:flex;align-items:center;gap:14px;font-family:var(--font-d);font-size:16px;color:inherit;}
+.logo-ct{font-size:19px;color:var(--rose);font-weight:bold;}
+.logo-sep{width:1px;height:20px;background:currentColor;opacity:.2;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:inherit;opacity:.75;transition:opacity .2s;
+  position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1.5px;background:var(--rose);transition:width .25s;
+}
+.nav-links a:hover{opacity:1;}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-links a.active{opacity:1;color:var(--rose);}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;
+  background:#0D0D1A;
+  display:flex;align-items:center;overflow:hidden;
+}
+.hs-stars{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.hero-row{
+  position:relative;z-index:2;
+  max-width:1200px;width:100%;margin:0 auto;
+  padding:100px 64px 64px;
+  display:flex;align-items:center;gap:56px;
+}
+.hero-content{flex:0 0 auto;width:min(500px,52%);}
+.hero-kicker{
+  font-size:11px;letter-spacing:.35em;text-transform:uppercase;
+  color:rgba(255,255,255,.38);margin-bottom:24px;
+  display:flex;align-items:center;gap:14px;
+}
+.hero-kicker::before{content:'';display:block;width:32px;height:1px;background:var(--tuscany);}
+.hero-h1{
+  font-family:var(--font-d);
+  font-size:clamp(42px,5.5vw,84px);
+  color:var(--white);line-height:1.0;margin-bottom:8px;
+}
+.hero-h1 em{color:var(--tuscany);font-style:normal;}
+.hero-sub{
+  font-family:var(--font-d);
+  font-size:clamp(15px,2vw,23px);
+  color:rgba(255,255,255,.38);margin-bottom:36px;font-style:italic;
+}
+.hero-rule{width:56px;height:2px;background:var(--rose);margin-bottom:36px;}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.55);max-width:460px;line-height:1.9;margin-bottom:48px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  padding:14px 32px;background:var(--rose);color:var(--white);
+  transition:background .2s,transform .2s;display:inline-block;
+}
+.btn-primary:hover{background:var(--rose-l);transform:translateY(-2px);}
+.btn-ghost{
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  padding:14px 32px;background:transparent;color:rgba(255,255,255,.65);
+  border:1.5px solid rgba(255,255,255,.18);
+  transition:border-color .2s,color .2s,transform .2s;display:inline-block;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.5);color:var(--white);transform:translateY(-2px);}
+
+/* ── HERO SCENE ── */
+.hero-scene{flex:1;position:relative;height:480px;min-width:280px;}
+
+/* Atom stage */
+.hs-stage{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.hs-atom{
+  position:absolute;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  transition:transform .9s,opacity .7s;
+  will-change:transform,opacity;
+}
+.atom-sphere{border-radius:50%;}
+.hs-a .atom-sphere{
+  width:72px;height:72px;
+  background:radial-gradient(circle at 35% 32%,#b0a5fb,#5B4FCF 55%,#271d7a);
+  box-shadow:0 0 32px rgba(91,79,207,.65),0 0 80px rgba(91,79,207,.18);
+}
+.hs-b .atom-sphere{
+  width:54px;height:54px;
+  background:radial-gradient(circle at 35% 32%,#ffd87a,#F5A623 55%,#7a4600);
+  box-shadow:0 0 28px rgba(245,166,35,.65),0 0 64px rgba(245,166,35,.18);
+}
+.hs-x .atom-sphere{
+  width:40px;height:40px;
+  background:radial-gradient(circle at 35% 32%,#90f0ea,#2EC4B6 55%,#0a5650);
+  box-shadow:0 0 22px rgba(46,196,182,.65),0 0 56px rgba(46,196,182,.18);
+}
+.atom-tag{
+  font-family:'Space Grotesk','Segoe UI',sans-serif;
+  font-size:11px;font-weight:500;letter-spacing:.1em;
+  color:rgba(255,255,255,.72);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  padding:4px 12px;border-radius:20px;white-space:nowrap;
+}
+
+/* Flash */
+.hs-flash{
+  position:absolute;width:360px;height:360px;margin:-180px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.4) 22%,transparent 65%);
+  pointer-events:none;opacity:0;
+}
+@keyframes flashPop{
+  0%  {opacity:0;transform:scale(.25);}
+  12% {opacity:1;transform:scale(.85);}
+  100%{opacity:0;transform:scale(2.2);}
+}
+
+/* Crystal scene */
+.hs-crystal-scene{
+  position:absolute;inset:0;
+  opacity:0;transition:opacity 1s ease;pointer-events:none;
+}
+.hs-crystal-scene.visible{opacity:1;pointer-events:auto;}
+#hsCrystalCanvas{display:block;width:100%;height:100%;cursor:default;}
+
+/* Label */
+.hs-label{
+  position:absolute;bottom:12px;right:0;
+  font-family:'Space Grotesk','Segoe UI',sans-serif;
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);
+  opacity:0;transition:opacity 1.2s ease .5s;pointer-events:none;
+}
+.hs-label.visible{opacity:1;}
+
+/* Tooltip */
+.hs-tip{
+  position:fixed;z-index:9000;
+  background:rgba(8,8,24,.93);border:1px solid rgba(255,255,255,.13);
+  padding:10px 16px;
+  font-family:'Space Grotesk','Segoe UI',sans-serif;
+  font-size:12px;color:rgba(255,255,255,.85);
+  max-width:240px;line-height:1.65;
+  pointer-events:none;opacity:0;transition:opacity .15s;
+}
+.hs-tip.show{opacity:1;}
+
+.scroll-cue{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,.22);font-size:10px;letter-spacing:.25em;text-transform:uppercase;
+  z-index:2;animation:bob 2.5s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+
+
+/* ── FIELD OF STUDY ── */
+.fos-section{
+  padding:96px 64px;
+  background:var(--off);
+}
+.fos-inner{max-width:1200px;margin:0 auto;}
+.eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-bottom:14px;display:block;}
+.sec-title{font-family:var(--font-d);font-size:clamp(28px,3.5vw,44px);color:var(--teal);line-height:1.1;margin-bottom:18px;}
+.sec-rule{width:40px;height:2px;background:var(--tuscany);margin-bottom:52px;}
+
+.fos-graph-wrap{
+  position:relative;
+  width:100%;
+  margin:0 auto;
+}
+.fos-graph{width:100%;display:block;}
+.fos-reset-btn{
+  position:absolute;bottom:16px;right:0;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 14px;
+  background:rgba(255,255,255,.85);
+  border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;
+  border-radius:3px;transition:background .2s,color .2s;
+}
+.fos-reset-btn:hover{background:var(--white);color:var(--ink);}
+.fos-tooltip{
+  position:fixed;pointer-events:none;
+  background:rgba(24,40,47,.9);color:#fff;
+  font-size:12px;padding:8px 14px;border-radius:4px;
+  opacity:0;transition:opacity .15s;z-index:9999;
+  max-width:220px;line-height:1.6;
+  font-family:Inter,system-ui,sans-serif;
+}
+
+/* ── ABOUT QUAD ── */
+.about-section{padding:0 64px 0;background:var(--white);}
+.about-inner{max-width:1200px;margin:0 auto;}
+.about-intro-row{
+  padding:80px 0 56px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;
+  border-bottom:1px solid var(--border);
+}
+.about-intro-right{
+  font-size:15px;color:var(--muted);line-height:1.9;
+}
+
+/* 2×2 quad grid — mimicking the reference image */
+.about-quad{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+  border-left:1px solid var(--border);
+  border-top:1px solid var(--border);
+}
+.aq-cell{
+  padding:52px 52px 56px;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  position:relative;
+  transition:background .25s;
+}
+.aq-cell:hover{background:var(--off);}
+/* Hover reveals a teal left accent */
+.aq-cell::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--cell-color,var(--teal));
+  transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.aq-cell:hover::before{transform:scaleY(1);}
+
+.aq-title-box{
+  display:inline-block;
+  font-family:var(--font-d);font-size:clamp(22px,2.5vw,30px);
+  color:var(--teal);
+  border:1.5px solid var(--border);
+  padding:10px 28px 12px;
+  margin-bottom:32px;
+  transition:border-color .25s;
+}
+.aq-cell:hover .aq-title-box{border-color:var(--cell-color,var(--teal));}
+
+.aq-body{
+  font-size:14px;color:var(--muted);line-height:1.85;
+  text-align:justify;margin-bottom:28px;
+}
+.aq-link{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--cell-color,var(--teal));
+  opacity:0;transform:translateY(4px);
+  transition:opacity .25s,transform .25s;
+}
+.aq-cell:hover .aq-link{opacity:1;transform:translateY(0);}
+.aq-link::after{content:'→';}
+
+
+
+/* ── NEWS PREVIEW ── */
+.news-section{padding:96px 64px;background:var(--white);}
+.news-inner{max-width:1200px;margin:0 auto;}
+.news-preview{display:flex;flex-direction:column;}
+.np-item{
+  display:grid;grid-template-columns:120px 1fr auto;
+  gap:32px;align-items:start;padding:28px 0;
+  border-bottom:1px solid var(--border);transition:background .2s;
+}
+.np-item:hover{background:var(--off);margin:0 -16px;padding:28px 16px;}
+.np-date{font-size:12px;color:var(--muted);padding-top:4px;}
+.np-tag{display:inline-block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;background:var(--rose);color:var(--white);margin-bottom:8px;}
+.np-tag.pub{background:var(--teal);}
+.np-tag.award{background:var(--tuscany);color:var(--ink);}
+.np-title{font-family:var(--font-d);font-size:17px;color:var(--teal);line-height:1.35;margin-bottom:4px;}
+.np-body{font-size:13px;color:var(--muted);}
+.np-arrow{align-self:center;color:var(--muted);font-size:18px;opacity:0;transition:opacity .2s;}
+.np-item:hover .np-arrow{opacity:1;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.stagger-1{transition-delay:.08s}.stagger-2{transition-delay:.16s}.stagger-3{transition-delay:.24s}
+.stagger-4{transition-delay:.32s}.stagger-5{transition-delay:.40s}.stagger-6{transition-delay:.48s}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:72px 64px 0;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1200px;margin:0 auto;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.07);}
+.footer-logo{font-family:var(--font-d);font-size:19px;color:var(--white);margin-bottom:14px;}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.4);line-height:1.8;margin-bottom:12px;}
+.footer-address{font-size:12px;color:rgba(255,255,255,.25);line-height:1.8;}
+.footer-heading{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-bottom:18px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.4);transition:color .2s;}
+.footer-links li{font-size:13px;color:rgba(255,255,255,.4);}
+.footer-links a:hover{color:var(--white);}
+.footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;padding:20px 0;font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.06em;}
+.footer-tuscany{color:var(--tuscany);opacity:.5;}
+</style>
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<body data-page="home">
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-ct">C·T</span>
+      <span class="logo-sep"></span>
+      <span class="logo-lab">Lin's Lab</span>
+    </a>
+    <button class="nav-burger" onclick="toggleMobile()" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html"        data-page="home">Home</a></li>
+      <li><a href="team.html"         data-page="team">Team</a></li>
+      <li><a href="instruments.html"  data-page="instruments">Instruments</a></li>
+      <li><a href="publications.html" data-page="publications">Publications</a></li>
+      <li><a href="news.html"         data-page="news">News</a></li>
+      <li><a href="activities.html"   data-page="activities">Activities</a></li>
+      <li><a href="contact.html"      data-page="contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hs-stars" id="hsStars"></div>
+
+  <div class="hero-row">
+    <!-- Left: text -->
+    <div class="hero-content">
+      <div class="hero-kicker reveal">National Chung Hsing University<br>Department of Chemical Engineering</div>
+      <h1 class="hero-h1 reveal stagger-1">Chieh-Ting<br><em>Lin's Lab</em></h1>
+      <p class="hero-sub reveal stagger-2">Optoelectronic Materials and Photochemistry</p>
+      <div class="hero-rule reveal stagger-3"></div>
+      <p class="hero-desc reveal stagger-4">
+        We investigate next-generation photovoltaics—perovskite and organic solar cells—
+        with a focus on stability, efficiency, and scalable device fabrication.
+      </p>
+      <div class="hero-ctas reveal stagger-5">
+        <a href="publications.html" class="btn-primary">Our Research</a>
+        <a href="team.html" class="btn-ghost">Meet the Team</a>
+      </div>
+    </div>
+
+    <!-- Right: animation scene -->
+    <div class="hero-scene">
+      <!-- Phase 1 & 2: Atom fly-in -->
+      <div class="hs-stage" id="hsStage">
+        <div class="hs-atom hs-a" id="atomA">
+          <div class="atom-sphere"></div>
+          <div class="atom-tag">A · Cs⁺</div>
+        </div>
+        <div class="hs-atom hs-b" id="atomB">
+          <div class="atom-sphere"></div>
+          <div class="atom-tag">B · Pb²⁺</div>
+        </div>
+        <div class="hs-atom hs-x" id="atomX">
+          <div class="atom-sphere"></div>
+          <div class="atom-tag">X × 6 · I⁻</div>
+        </div>
+        <div class="hs-flash" id="hsFlash"></div>
+      </div>
+
+      <!-- Phase 3: 3D crystal -->
+      <div class="hs-crystal-scene" id="hsCrystalScene">
+        <canvas id="hsCrystalCanvas"></canvas>
+      </div>
+
+      <div class="hs-label" id="hsLabel">ABX₃ Perovskite Structure</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <svg width="18" height="28" viewBox="0 0 18 28"><rect x="3" y="3" width="12" height="22" rx="6" stroke="white" stroke-width="1.5" fill="none"/><rect x="7.5" y="7" width="3" height="6" rx="1.5" fill="white"/></svg>
+    Scroll
+  </div>
+</div>
+
+
+<!-- FIELD OF STUDY -->
+<div class="fos-section" id="fos-section">
+  <div class="fos-inner">
+    <span class="eyebrow reveal">What We Study</span>
+    <h2 class="sec-title reveal">Field of Study</h2>
+    <div class="sec-rule reveal"></div>
+    <div class="fos-graph-wrap">
+      <svg id="fosGraph" class="fos-graph"></svg>
+      <button class="fos-reset-btn" id="fosResetBtn">↺ Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT QUAD (Publications · Members · Activities · Instruments) -->
+<div class="about-section">
+  <div class="about-inner">
+    <div class="about-intro-row">
+      <div>
+        <span class="eyebrow reveal">About the Lab</span>
+        <h2 class="sec-title reveal">Explore Our Work</h2>
+        <div class="sec-rule reveal"></div>
+      </div>
+      <p class="reveal stagger-2" style="font-size:15px;color:var(--muted);line-height:1.9;">
+        From peer-reviewed publications to state-of-the-art instruments,
+        from a passionate team of researchers to a vibrant lab culture—
+        explore the different dimensions of Chieh-Ting Lin's Lab below.
+      </p>
+    </div>
+
+    <div class="about-quad">
+      <!-- Publications -->
+      <div class="aq-cell reveal" style="--cell-color:var(--teal);cursor:pointer;" onclick="location.href='publications.html'">
+        <div class="aq-title-box">Publications</div>
+        <p class="aq-body">Our findings are published in leading peer-reviewed journals, covering material science, device physics, and optoelectronics. These publications stand as a testament to our team's expertise and commitment to scientific excellence.</p>
+        <a href="publications.html" class="aq-link">View Publications</a>
+      </div>
+      <!-- Members -->
+      <div class="aq-cell reveal stagger-1" style="--cell-color:var(--rose);cursor:pointer;" onclick="location.href='team.html'">
+        <div class="aq-title-box">Members</div>
+        <p class="aq-body">Our team is composed of passionate researchers and engineers, united by a shared drive to push the boundaries of material synthesis and device performance. We welcome talent at every stage.</p>
+        <a href="team.html" class="aq-link">Meet the Team</a>
+      </div>
+      <!-- Activities -->
+      <div class="aq-cell reveal stagger-2" style="--cell-color:var(--tuscany);cursor:pointer;" onclick="location.href='activities.html'">
+        <div class="aq-title-box">Activities</div>
+        <p class="aq-body">We regularly organise lab gatherings, engage in international student exchanges, and attend leading academic conferences worldwide—creating a vibrant platform for intellectual exchange and collaboration.</p>
+        <a href="activities.html" class="aq-link">See Activities</a>
+      </div>
+      <!-- Instruments -->
+      <div class="aq-cell reveal stagger-3" style="--cell-color:var(--teal-l);cursor:pointer;" onclick="location.href='instruments.html'">
+        <div class="aq-title-box">Instruments</div>
+        <p class="aq-body">Our laboratory is equipped with advanced characterisation tools and fabrication facilities tailored for perovskite research, supporting high-precision data collection and experimental validation.</p>
+        <a href="instruments.html" class="aq-link">View Instruments</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PUBLICATIONS PREVIEW -->
+<div class="news-section">
+  <div class="news-inner">
+    <span class="eyebrow reveal">Selected Work</span>
+    <h2 class="sec-title reveal">Publications</h2>
+    <div class="sec-rule reveal"></div>
+    <div class="news-preview">
+      <div class="np-item reveal" onclick="location.href='https://www.cell.com/joule/fulltext/S2542-4351(25)00308-3'" style="cursor:pointer;">
+        <div class="np-date">2025</div>
+        <div><span class="np-tag pub">Publication</span><div class="np-title">Reaching a consensus on indoor photovoltaics testing</div><div class="np-body"><em>Joule</em> 9 (10)</div></div>
+        <div class="np-arrow">→</div>
+      </div>
+      <div class="np-item reveal stagger-1" onclick="location.href='https://pubs.acs.org/doi/full/10.1021/jacs.5c05772'" style="cursor:pointer;">
+        <div class="np-date">2025</div>
+        <div><span class="np-tag pub">Publication</span><div class="np-title">Crystal Growth Modulation of Tin–Lead Halide Perovskites via Chaotropic Agent</div><div class="np-body"><em>Journal of the American Chemical Society</em> 147 (35), 31578–31590</div></div>
+        <div class="np-arrow">→</div>
+      </div>
+      <div class="np-item reveal stagger-2" onclick="location.href='https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adma.202101833'" style="cursor:pointer;">
+        <div class="np-date">2022</div>
+        <div><span class="np-tag pub">Publication</span><div class="np-title">A comparison of charge carrier dynamics in organic and perovskite solar cells</div><div class="np-body"><em>Advanced Materials</em> 34 (2), 2101833</div></div>
+        <div class="np-arrow">→</div>
+      </div>
+    </div>
+    <div style="text-align:right;margin-top:32px;" class="reveal">
+      <a href="publications.html" style="font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--border);padding-bottom:3px;">All Publications →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Chieh-Ting Lin's Lab</div>
+      <p class="footer-tagline">Optoelectronic Materials and Photochemistry<br>National Chung Hsing University</p>
+      <p class="footer-address">145 Xingda Rd., South District<br>Taichung 40227, Taiwan</p>
+    </div>
+    <div>
+      <div class="footer-heading">Pages</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="instruments.html">Instruments</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Research</div>
+      <ul class="footer-links">
+        <li>Perovskite Solar Cells</li>
+        <li>Organic Photovoltaics</li>
+        <li>Large-Area Fabrication</li>
+        <li>Photophysical Characterisation</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="mailto:c.lin15@nchu.edu.tw">c.lin15@nchu.edu.tw</a></li>
+        <li><a href="#">886-4-22854724 #811</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>©2025 Chieh-Ting Lin's Lab, NCHU</span>
+    <span class="footer-tuscany">Advancing photovoltaic science</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+// ══════════════════════════════════════════════
+//  PEROVSKITE ABX₃ — THREE-PHASE ANIMATION
+// ══════════════════════════════════════════════
+
+// ── Stars ───────────────────────────────────
+(function(){
+  const stars = document.getElementById('hsStars');
+  if (!stars) return;
+  const frag = document.createDocumentFragment();
+  const positions = [
+    [7,12,0.7],[19,45,0.45],[28,72,0.6],[38,8,0.5],[47,88,0.4],[55,33,0.65],
+    [63,60,0.5],[74,20,0.7],[85,78,0.45],[94,50,0.55],[3,55,0.4],[13,30,0.6],
+    [22,85,0.5],[34,48,0.7],[43,18,0.45],[52,65,0.6],[66,90,0.5],[77,40,0.65],
+    [88,15,0.4],[97,72,0.55],[9,92,0.6],[18,10,0.5],[26,58,0.7],[36,80,0.4],
+    [45,25,0.6],[57,42,0.5],[68,70,0.65],[79,5,0.45],[91,35,0.55],[2,38,0.7],
+    [11,68,0.5],[23,20,0.6],[32,95,0.4],[41,55,0.65],[49,8,0.5],[60,78,0.6],
+    [72,28,0.45],[83,62,0.7],[93,15,0.5],[5,82,0.55],[16,42,0.6],[25,12,0.4],
+    [35,65,0.7],[46,38,0.5],[58,88,0.6],[69,18,0.45],[81,52,0.65],[92,80,0.4],
+    [4,28,0.55],[14,75,0.6],[21,50,0.5],[31,22,0.7],[40,90,0.45],[50,48,0.6]
+  ];
+  positions.forEach(([x,y,a]) => {
+    const s = document.createElement('div');
+    const sz = (0.7 + Math.random()).toFixed(1);
+    s.style.cssText = `position:absolute;left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;border-radius:50%;background:rgba(255,255,255,${a})`;
+    frag.appendChild(s);
+  });
+  stars.appendChild(frag);
+})();
+
+// ── Atom phase control ───────────────────────
+const atomA = document.getElementById('atomA');
+const atomB = document.getElementById('atomB');
+const atomX = document.getElementById('atomX');
+
+// Start off-screen
+atomA.style.cssText += ';transform:translate(-260px,-220px) scale(0.22);opacity:0;transition:none';
+atomB.style.cssText += ';transform:translate(260px,-220px) scale(0.22);opacity:0;transition:none';
+atomX.style.cssText += ';transform:translate(0,310px) scale(0.22);opacity:0;transition:none';
+
+// Phase 1: fly in with spring easing
+setTimeout(() => {
+  [atomA,atomB,atomX].forEach(el => {
+    el.style.transitionTimingFunction = 'cubic-bezier(.34,1.56,.64,1)';
+    el.style.transitionDuration = '.95s';
+    el.style.opacity = '1';
+  });
+  atomA.style.transitionDelay = '.05s';
+  atomB.style.transitionDelay = '.2s';
+  atomX.style.transitionDelay = '.35s';
+  atomA.style.transform = 'translate(-92px,0) scale(1)';
+  atomB.style.transform = 'translate(92px,0) scale(1)';
+  atomX.style.transform = 'translate(0,95px) scale(1)';
+}, 80);
+
+// Phase 2: converge
+setTimeout(() => {
+  [atomA,atomB,atomX].forEach(el => {
+    el.style.transitionTimingFunction = 'cubic-bezier(.55,0,1,.45)';
+    el.style.transitionDuration = '.6s';
+    el.style.transitionDelay = '0s';
+    el.style.transform = 'translate(0,0) scale(0.15)';
+    el.style.opacity = '0';
+  });
+  atomB.style.transitionDelay = '.06s';
+  atomX.style.transitionDelay = '.12s';
+}, 1500);
+
+// Flash
+setTimeout(() => {
+  document.getElementById('hsFlash').style.animation = 'flashPop .85s ease-out forwards';
+}, 2680);
+
+// Phase 3: crystal
+setTimeout(() => {
+  document.getElementById('hsStage').style.display = 'none';
+  document.getElementById('hsCrystalScene').classList.add('visible');
+  document.getElementById('hsLabel').classList.add('visible');
+  requestAnimationFrame(renderCrystal);
+}, 3100);
+
+// ── Canvas Crystal ───────────────────────────
+const CUBE = 96;
+const cvs = document.getElementById('hsCrystalCanvas');
+const ctx2 = cvs.getContext('2d');
+const crystalScene = document.getElementById('hsCrystalScene');
+
+function resizeCrystalCanvas(){
+  cvs.width  = crystalScene.clientWidth  || 460;
+  cvs.height = crystalScene.clientHeight || 480;
+}
+resizeCrystalCanvas();
+window.addEventListener('resize', resizeCrystalCanvas);
+
+// Atom positions
+const atomDefs = [];
+for (const x of [-CUBE,CUBE]) for (const y of [-CUBE,CUBE]) for (const z of [-CUBE,CUBE])
+  atomDefs.push({x,y,z,type:'A'});
+atomDefs.push({x:0,y:0,z:0,type:'B'});
+for (const [x,y,z] of [[-CUBE,0,0],[CUBE,0,0],[0,-CUBE,0],[0,CUBE,0],[0,0,-CUBE],[0,0,CUBE]])
+  atomDefs.push({x,y,z,type:'X'});
+
+// 12 cube edges
+const EDGES=[];
+for (let i=0;i<8;i++) for (let j=i+1;j<8;j++) {
+  const a=atomDefs[i],b=atomDefs[j];
+  if ((a.x!==b.x?1:0)+(a.y!==b.y?1:0)+(a.z!==b.z?1:0)===1) EDGES.push([i,j]);
+}
+
+const ASTYLES = {
+  A: {r:14,  inner:'#ccc4ff', mid:'#5B4FCF', outer:'#18104a', glow:'rgba(91,79,207,.9)'   },
+  B: {r:12,  inner:'#ffe8a8', mid:'#F5A623', outer:'#4a2600', glow:'rgba(245,166,35,.95)' },
+  X: {r:8.5, inner:'#b0f5ef', mid:'#2EC4B6', outer:'#043530', glow:'rgba(46,196,182,.9)'  },
+};
+const ATIPS = {
+  A: 'A-site cation — large-radius ion (Cs⁺, MA⁺, FA⁺) at cube corners',
+  B: 'B-site cation — metal ion (Pb²⁺, Sn²⁺) at body centre, sets optical bandgap',
+  X: 'X-site anion — halide (I⁻, Br⁻, Cl⁻) at face centres, tunes colour & band structure',
+};
+
+// Fixed world-space light direction (normalised, points upper-left-front)
+const LX=-0.55, LY=-0.65;
+let rotY3=0, lastTs3=null, hovAtom=null;
+
+function proj3(px,py,pz,scale) {
+  const cosY=Math.cos(rotY3), sinY=Math.sin(rotY3);
+  const rx=px*cosY+pz*sinY, rz0=-px*sinY+pz*cosY;
+  const TILT=-18*Math.PI/180, cosX=Math.cos(TILT), sinX=Math.sin(TILT);
+  const ry2=py*cosX-rz0*sinX, rz2=py*sinX+rz0*cosX;
+  const fov=900/(900+rz2);
+  return {sx:cvs.width/2+rx*fov*scale, sy:cvs.height/2+ry2*fov*scale, sz:rz2, fov};
+}
+
+function renderCrystal(ts) {
+  if (lastTs3!==null) rotY3+=(ts-lastTs3)/1000*(2*Math.PI/14);
+  lastTs3=ts;
+  ctx2.clearRect(0,0,cvs.width,cvs.height);
+  const breath=1+0.04*(0.5-0.5*Math.cos(rotY3*2));
+  const proj=atomDefs.map((a,i)=>({...a,idx:i,...proj3(a.x,a.y,a.z,breath)}));
+
+  // Bonds
+  ctx2.lineCap='round';
+  EDGES.forEach(([i,j])=>{
+    const a=proj[i],b=proj[j];
+    const alpha=0.09+0.19*(1-Math.min(1,Math.max(-1,(a.sz+b.sz)*0.5/CUBE)));
+    ctx2.beginPath(); ctx2.moveTo(a.sx,a.sy); ctx2.lineTo(b.sx,b.sy);
+    ctx2.strokeStyle=`rgba(255,255,255,${alpha.toFixed(2)})`; ctx2.lineWidth=1.5; ctx2.stroke();
+  });
+
+  // Atoms (back → front)
+  [...proj].sort((a,b)=>a.sz-b.sz).forEach(a=>{
+    const s=ASTYLES[a.type], r=s.r*a.fov*breath;
+    const hlx=a.sx+LX*r*0.44, hly=a.sy+LY*r*0.44;
+    // Diffuse sphere gradient
+    const gd=ctx2.createRadialGradient(hlx,hly,0,a.sx,a.sy,r);
+    gd.addColorStop(0,s.inner); gd.addColorStop(0.42,s.mid); gd.addColorStop(1,s.outer);
+    ctx2.save();
+    ctx2.shadowColor=s.glow; ctx2.shadowBlur=r*(a.idx===hovAtom?3:0.9);
+    ctx2.beginPath(); ctx2.arc(a.sx,a.sy,r,0,Math.PI*2); ctx2.fillStyle=gd; ctx2.fill();
+    ctx2.restore();
+    // Specular highlight
+    const gs=ctx2.createRadialGradient(hlx,hly,0,hlx,hly,r*0.68);
+    gs.addColorStop(0,'rgba(255,255,255,0.75)');
+    gs.addColorStop(0.45,'rgba(255,255,255,0.15)');
+    gs.addColorStop(1,'rgba(255,255,255,0)');
+    ctx2.beginPath(); ctx2.arc(a.sx,a.sy,r,0,Math.PI*2); ctx2.fillStyle=gs; ctx2.fill();
+  });
+  requestAnimationFrame(renderCrystal);
+}
+
+// ── Tooltip ──────────────────────────────────
+const tip = document.createElement('div');
+tip.className = 'hs-tip';
+document.body.appendChild(tip);
+cvs.addEventListener('mousemove', e=>{
+  const rect=cvs.getBoundingClientRect();
+  const mx=(e.clientX-rect.left)*(cvs.width/rect.width);
+  const my=(e.clientY-rect.top)*(cvs.height/rect.height);
+  const breath=1+0.04*(0.5-0.5*Math.cos(rotY3*2));
+  const proj=atomDefs.map((a,i)=>({...a,idx:i,...proj3(a.x,a.y,a.z,breath)}));
+  let found=null;
+  for (const a of [...proj].sort((a,b)=>b.sz-a.sz)) {
+    const r=ASTYLES[a.type].r*a.fov*breath, dx=mx-a.sx, dy=my-a.sy;
+    if (dx*dx+dy*dy<r*r){found=a;break;}
+  }
+  hovAtom=found?found.idx:null;
+  if(found){
+    tip.textContent=ATIPS[found.type];
+    tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY-42)+'px';
+    tip.classList.add('show'); cvs.style.cursor='pointer';
+  } else { tip.classList.remove('show'); cvs.style.cursor='default'; }
+});
+cvs.addEventListener('mouseleave',()=>{tip.classList.remove('show');hovAtom=null;});
+
+// ── Nav ──────────────────────────────────────
+const navbar = document.getElementById('navbar');
+navbar.classList.add('dark-hero');
+
+function onScroll(){
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  if(a.dataset.page === document.body.dataset.page) a.classList.add('active');
+});
+
+// ── Scroll reveal ──
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      ro.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
+
+// ── Field of Study — D3 Force Graph ──
+(function(){
+  const W = 1060, H = 600;
+
+  const tgt = {
+    pvsk:  { x:400, y:300 },
+    opv:   { x:680, y:300 },
+    solar: { x:318, y:118 },
+    photo: { x:155, y:210 },
+    hydro: { x:150, y:405 },
+    water: { x:320, y:508 },
+    tandem:{ x:535, y:155 },
+    moon:  { x:535, y:448 },
+  };
+
+  const NODES = [
+    { id:'pvsk',  label:['Perovskite','(PVSK)'],    r:60, fill:'#4A6CF7', tip:'Core material platform — high-efficiency ABX₃ perovskite optoelectronics', fixed:true },
+    { id:'opv',   label:['OPV'],                    r:45, fill:'#F5A623', tip:'Organic photovoltaics — flexible, lightweight, solution-processable',       fixed:true },
+    { id:'solar', label:['Solar Cell','⭐'],          r:38, fill:'#2EC4B6', tip:'Perovskite solar cells — certified efficiency beyond 26%',                  star:true  },
+    { id:'photo', label:['Photo-','detectors'],       r:36, fill:'#9B59B6', tip:'High-sensitivity photodetectors for imaging and sensing applications'                  },
+    { id:'hydro', label:['Hydrogen','Gen.'],         r:30, fill:'#27AE60', tip:'Photocatalytic hydrogen generation for clean energy production'                        },
+    { id:'water', label:['Underwater','Apps'],       r:30, fill:'#1A8FE3', tip:'Underwater photoelectronics for optical sensing and communication'                     },
+    { id:'tandem',label:['Tandem'],                  r:32, grad:true,      tip:'Perovskite / organic tandem solar cells exceeding single-junction limits',  fixed:true },
+    { id:'moon',  label:['🌱 Grow Me','on Moon'],    r:32, grad:true,      tip:'Lunar agriculture lighting — photovoltaics for space exploration',          fixed:true },
+  ];
+
+  const LINKS = [
+    { source:'pvsk', target:'opv',    sw:3,   color:'#999',     dash:false },
+    { source:'pvsk', target:'solar',  sw:2.5, color:'#2EC4B6',  dash:false },
+    { source:'pvsk', target:'photo',  sw:1.5, color:'#AAAAAA',  dash:false },
+    { source:'pvsk', target:'hydro',  sw:1.5, color:'#AAAAAA',  dash:false },
+    { source:'pvsk', target:'water',  sw:1.5, color:'#AAAAAA',  dash:false },
+    { source:'pvsk', target:'tandem', sw:1.5, color:'#999999',  dash:true  },
+    { source:'opv',  target:'tandem', sw:1.5, color:'#999999',  dash:true  },
+    { source:'pvsk', target:'moon',   sw:1.5, color:'#999999',  dash:true  },
+    { source:'opv',  target:'moon',   sw:1.5, color:'#999999',  dash:true  },
+  ];
+
+  const nodes = NODES.map(n => ({
+    ...n, x: W/2 + (Math.random()-.5)*12, y: H/2 + (Math.random()-.5)*12
+  }));
+  const links = LINKS.map(l => ({...l}));
+
+  const svg = d3.select('#fosGraph')
+    .attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('preserveAspectRatio', 'xMidYMid meet');
+
+  // ── defs ──
+  const defs = svg.append('defs');
+  const gr = defs.append('linearGradient').attr('id','fosGrad')
+    .attr('x1','0%').attr('y1','0%').attr('x2','100%').attr('y2','0%');
+  gr.append('stop').attr('offset','0%').attr('stop-color','#4A6CF7');
+  gr.append('stop').attr('offset','100%').attr('stop-color','#F5A623');
+
+  const fShad = defs.append('filter').attr('id','fosShadow')
+    .attr('x','-30%').attr('y','-30%').attr('width','160%').attr('height','160%');
+  fShad.append('feDropShadow').attr('dx',0).attr('dy',3)
+    .attr('stdDeviation',7).attr('flood-color','rgba(0,0,0,0.18)');
+
+  const fGlow = defs.append('filter').attr('id','fosGlow')
+    .attr('x','-60%').attr('y','-60%').attr('width','220%').attr('height','220%');
+  fGlow.append('feGaussianBlur').attr('stdDeviation',7).attr('result','blur');
+  const fMerge = fGlow.append('feMerge');
+  fMerge.append('feMergeNode').attr('in','blur');
+  fMerge.append('feMergeNode').attr('in','SourceGraphic');
+
+  // ── tooltip ──
+  const tip = d3.select('body').append('div').attr('class','fos-tooltip');
+
+  // ── simulation ──
+  const sim = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d=>d.id)
+      .distance(d => d.source.r + d.target.r + 55).strength(0.22))
+    .force('charge', d3.forceManyBody().strength(-750))
+    .force('x', d3.forceX(d => tgt[d.id].x).strength(d => d.fixed ? 0.88 : 0.32))
+    .force('y', d3.forceY(d => tgt[d.id].y).strength(d => d.fixed ? 0.88 : 0.32))
+    .force('collide', d3.forceCollide(d => d.r + 16))
+    .alphaDecay(0.012);
+
+  // ── links ──
+  const linkSel = svg.append('g').selectAll('line').data(links).enter()
+    .append('line')
+    .attr('stroke', d => d.color)
+    .attr('stroke-width', d => d.sw)
+    .attr('stroke-dasharray', d => d.dash ? '6 4' : null)
+    .attr('stroke-linecap','round')
+    .attr('opacity', 0.65);
+
+  // ── nodes ──
+  const nodeG = svg.append('g').selectAll('g').data(nodes).enter()
+    .append('g')
+    .style('cursor','grab')
+    .call(d3.drag()
+      .on('start', function(e, d){
+        if(!e.active) sim.alphaTarget(0.3).restart();
+        d.fx = d.x; d.fy = d.y;
+        d3.select(this).style('cursor','grabbing');
+      })
+      .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on('end', function(e, d){
+        if(!e.active) sim.alphaTarget(0);
+        d3.select(this).style('cursor','grab');
+      })
+    )
+    .on('mouseover', function(e, d){
+      tip.html(d.tip).style('opacity',1)
+        .style('left',(e.clientX+16)+'px').style('top',(e.clientY-10)+'px');
+      d3.select(this).select('.nc').transition().duration(180).attr('r', d.r*1.15);
+    })
+    .on('mousemove', e => {
+      tip.style('left',(e.clientX+16)+'px').style('top',(e.clientY-10)+'px');
+    })
+    .on('mouseout', function(e, d){
+      tip.style('opacity',0);
+      d3.select(this).select('.nc').transition().duration(180).attr('r', d.r);
+    })
+    .on('click', function(e, d){
+      e.stopPropagation();
+      const rel = new Set([d.id]);
+      links.forEach(l => {
+        const s = l.source.id||l.source, t = l.target.id||l.target;
+        if(s===d.id) rel.add(t);
+        if(t===d.id) rel.add(s);
+      });
+      linkSel.transition().duration(280)
+        .attr('opacity', l => {
+          const s=l.source.id||l.source, t=l.target.id||l.target;
+          return (rel.has(s)&&rel.has(t)) ? 0.9 : 0.06;
+        });
+      nodeG.transition().duration(280)
+        .attr('opacity', n => rel.has(n.id) ? 1 : 0.18);
+    });
+
+  svg.on('click', () => {
+    linkSel.transition().duration(280).attr('opacity',0.65);
+    nodeG.transition().duration(280).attr('opacity',1);
+  });
+
+  // star glow ring
+  nodeG.filter(d => d.star)
+    .append('circle')
+    .attr('r', d => d.r+10)
+    .attr('fill','none')
+    .attr('stroke','#F0C040')
+    .attr('stroke-width',2.5)
+    .attr('opacity',0.55)
+    .attr('filter','url(#fosGlow)');
+
+  // main circle
+  nodeG.append('circle').attr('class','nc')
+    .attr('r', d => d.r)
+    .attr('fill', d => d.grad ? 'url(#fosGrad)' : d.fill)
+    .attr('filter','url(#fosShadow)');
+
+  // labels
+  nodeG.each(function(d){
+    const lines = d.label, lh = 14, tot = (lines.length-1)*lh;
+    const txt = d3.select(this).append('text')
+      .attr('text-anchor','middle').attr('dominant-baseline','central')
+      .attr('fill','#fff').attr('pointer-events','none')
+      .attr('font-family','Inter,system-ui,sans-serif').attr('font-weight',600)
+      .attr('font-size', d.r>=58?13:d.r>=42?12:d.r>=36?11:10);
+    lines.forEach((ln,i) => {
+      txt.append('tspan').attr('x',0).attr('dy', i===0 ? -tot/2 : lh).text(ln);
+    });
+  });
+
+  // tick
+  sim.on('tick', () => {
+    linkSel.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y)
+           .attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+    nodeG.attr('transform', d=>`translate(${d.x},${d.y})`);
+  });
+
+  // reset
+  document.getElementById('fosResetBtn').addEventListener('click', () => {
+    nodes.forEach(n => { n.fx=undefined; n.fy=undefined; });
+    nodes.forEach(n => { n.x=W/2+(Math.random()-.5)*20; n.y=H/2+(Math.random()-.5)*20; });
+    linkSel.transition().duration(280).attr('opacity',0.65);
+    nodeG.transition().duration(280).attr('opacity',1);
+    sim.alpha(1).restart();
+  });
+})();
+</script>
+<script src="js/mobile.js"></script>
+</body>
+</html>
