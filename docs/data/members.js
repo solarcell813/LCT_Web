@@ -69,9 +69,9 @@ window.MEMBERS = {
    "role": "Ph.D. Student",
    "group": "phd",
    "badge": "Ph.D.",
-   "img": "images/member/phd/huan-wei-lin",
-   "w": 558,
-   "h": 680
+   "img": "images/member/phd/s-95608853",
+   "w": 1108,
+   "h": 1477
   },
   {
    "name": "Hsing-Chih Hou",

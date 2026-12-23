@@ -320,6 +320,7 @@ footer{
 
 </style>
 <link rel="stylesheet" href="css/mobile.css">
+<script src="js/i18n.js"></script>
 </head>
 <body data-page="team" class="">
 
@@ -412,7 +413,7 @@ footer{
       <button class="ftab" onclick="filter('ms',this)">Master</button>
       <button class="ftab" onclick="filter('ug',this)">Undergraduate</button>
     </div>
-    <div class="mem-grid" id="memGrid"><!-- 由 data/members.js 產生，內容請改 content/members.md -->
+    <div class="mem-grid" id="memGrid" data-i18n-skip><!-- 由 data/members.js 產生，內容請改 content/members.md -->
     </div>
   </div>
 </div>
@@ -423,7 +424,7 @@ footer{
     <span class="eyebrow reveal">Alumni</span>
     <h2 class="sec-title reveal">Past Members</h2>
     <div class="sec-rule reveal"></div>
-    <div class="alumni-grid" id="alumniGrid"><!-- 由 data/members.js 產生 -->
+    <div class="alumni-grid" id="alumniGrid" data-i18n-skip><!-- 由 data/members.js 產生 -->
     </div>
   </div>
 </div>
@@ -448,7 +449,7 @@ footer{
       <div class="mem-card reveal stagger-${i % 5 + 1}" data-r="${m.group}">
         <div class="mem-photo">${m.img
           ? img(m, 800, 'class="mem-photo-img" sizes="(max-width: 600px) 100vw, 300px"')
-          : '<div class="ph"></div>'}<div class="mem-overlay"><span class="mem-overlay-text">View Profile</span></div></div>
+          : '<div class="ph"></div>'}<div class="mem-overlay"><span class="mem-overlay-text">${LCT.t('View Profile')}</span></div></div>
         <div class="mem-name">${esc(m.name)}</div>
         <div class="mem-role">${esc(m.role)}</div>
         <span class="mem-badge ${m.group}">${esc(m.badge)}</span>

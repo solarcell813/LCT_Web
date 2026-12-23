@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .common import (CONTENT, DATA, IMAGES, RAW, Notes, convert, fmt_date, parse_tables, photos_in, prune,
+from .common import (CONTENT, DATA, IMAGES, RAW, Notes, convert, fmt_date, nfc, parse_tables, photos_in, prune,
                      slug, web_path, write_js)
 
 MD = CONTENT / "activities.md"
@@ -39,6 +39,13 @@ class _Ctx:
         self.keep.add(base)
         self.count += 1
         return {"img": web_path(base), "w": w, "h": h}
+
+
+def _zh(item: dict, row: dict, *pairs: tuple[str, str]) -> None:
+    """中文版（選填）：說明檔的「中文…」欄有填，就輸出 <欄位>_zh；留空 = 中文版也顯示英文。"""
+    for col, key in pairs:
+        if row.get(col):
+            item[f"{key}_zh"] = row[col]
 
 
 def _rel(p: Path) -> str:
@@ -76,8 +83,10 @@ def _outings(ctx: _Ctx, rows: list[dict]) -> list[dict]:
         if not src:
             continue
         used.add(stem)
-        out.append({"title": title, "date": fmt_date(r.get("日期", "")), "layout": layout,
-                    **ctx.photo(src, OUT / "outings", taken)})
+        item = {"title": title, "date": fmt_date(r.get("日期", "")), "layout": layout,
+                **ctx.photo(src, OUT / "outings", taken)}
+        _zh(item, r, ("中文標題", "title"))
+        out.append(item)
     _flat_unused(ctx, "Outings", photos, used)
     return out
 
@@ -97,9 +106,11 @@ def _conferences(ctx: _Ctx, rows: list[dict]) -> list[dict]:
                 imgs.append(ctx.photo(src, OUT / "conferences", taken))
         if not r.get("日期"):
             ctx.notes.add(AREA, f"Conferences「{title}」沒有填日期")
-        out.append({"title": title, "place": r.get("地點", ""), "date": fmt_date(r.get("日期", "")),
-                    "tags": [t.strip() for t in r.get("標籤", "").split(",") if t.strip()],
-                    "desc": r.get("說明", ""), "photos": imgs})
+        item = {"title": title, "place": r.get("地點", ""), "date": fmt_date(r.get("日期", "")),
+                "tags": [t.strip() for t in r.get("標籤", "").split(",") if t.strip()],
+                "desc": r.get("說明", ""), "photos": imgs}
+        _zh(item, r, ("中文說明", "desc"))
+        out.append(item)
     _flat_unused(ctx, "Conferences", photos, used)
     return out
 
@@ -144,17 +155,23 @@ def _albums(ctx: _Ctx, section: str, rows: list[dict]) -> list[dict]:
         item = {"id": f"{sub}-{aid}", "date": fmt_date(date) if date else None, "photos": imgs}
         if section == "Exchange":
             item.update(name=name, frm=r.get("來自", ""), desc=r.get("說明", ""))
+            _zh(item, r, ("中文說明", "desc"))
         else:
             item.update(name=name, frm=r.get("城市", ""))
         out.append(item)
 
     if root.is_dir():
         for d in sorted(root.iterdir()):
-            if d.is_dir() and d.name not in listed:
+            if d.is_dir() and nfc(d.name) not in listed:
                 ctx.notes.add(AREA, f"{_rel(d)}/ 沒有寫進 activities.md 的「{section}」（不會放上網站）")
         for stem, files in photos_in(root).items():
             ctx.notes.add(AREA, f"{_rel(files[0])} 直接放在 {_rel(root)}/ 底下，要放進子資料夾才會被處理")
     return out
+
+
+def _newest_first(items: list[dict]) -> list[dict]:
+    """依日期由新到舊（2026-12-10 起）。同日期維持表格順序；沒填日期的放最上面（通常是剛新增、還沒補日期）。"""
+    return sorted(items, key=lambda x: (x.get("date") or {}).get("key") or "9999", reverse=True)
 
 
 def build(notes: Notes, force: bool = False) -> None:
@@ -168,11 +185,14 @@ def build(notes: Notes, force: bool = False) -> None:
 
     ctx = _Ctx(notes, force)
     data = {
-        "outings": _outings(ctx, tables.get("Outings", [])),
-        "exchange": _albums(ctx, "Exchange", tables.get("Exchange", [])),
-        "visits": _albums(ctx, "Visits", tables.get("Visits", [])),
-        "conferences": _conferences(ctx, tables.get("Conferences", [])),
+        "outings": _newest_first(_outings(ctx, tables.get("Outings", []))),
+        "exchange": _newest_first(_albums(ctx, "Exchange", tables.get("Exchange", []))),
+        "visits": _newest_first(_albums(ctx, "Visits", tables.get("Visits", []))),
+        "conferences": _newest_first(_conferences(ctx, tables.get("Conferences", []))),
     }
+    for o in data["outings"][-3:]:
+        if o["layout"] == "tall":
+            notes.add(AREA, f"Outings「{o['title']}」是直的（tall）但排在最後三張，旁邊會留空白，建議改成一般")
     removed = prune(OUT, ctx.keep)
     wrote = write_js(DATA / "activities.js", "ACTIVITIES", data)
     print(f"activities: {ctx.count} 張照片（Outings {len(data['outings'])}、Exchange {len(data['exchange'])}、"

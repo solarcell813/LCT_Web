@@ -1,7 +1,7 @@
 [project]
 name = "lct-web"
 version = "0.1.0"
-description = "Add your description here"
+description = "LCT Lab 網站更新工具：說明檔 + 原圖 → 網站資料與 WebP；本機更新介面"
 readme = "README.md"
 authors = [
     { name = "LCT Lab", email = "" }
@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "pillow>=13.0.0",
+    "pillow-heif>=0.18",
 ]
 
 [project.scripts]

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .common import CONTENT, DATA, IMAGES, RAW, Notes, convert, parse_tables, photos_in, prune, slug, web_path, write_js
+from .common import CONTENT, DATA, IMAGES, RAW, Notes, convert, nfc, parse_tables, photos_in, prune, slug, web_path, write_js
 
 MD = CONTENT / "members.md"
 SRC = RAW / "member"
@@ -88,7 +88,7 @@ def build(notes: Notes, force: bool = False) -> None:
     if SRC.is_dir():
         known = {f for f, *_ in SECTIONS.values() if f}
         for d in sorted(SRC.iterdir()):
-            if d.is_dir() and d.name not in known:
+            if d.is_dir() and nfc(d.name) not in known:
                 notes.add(AREA, f"raw_pic/member/{d.name}/ 不是可用的分類資料夾，裡面的照片不會被處理")
 
     removed = prune(OUT, keep)

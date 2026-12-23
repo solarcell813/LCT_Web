@@ -7,19 +7,66 @@ import html
 import io
 import json
 import re
+import unicodedata
 import zlib
 from pathlib import Path
 
 from PIL import Image, ImageCms, ImageOps
 
+try:  # iPhone 的 HEIC 照片
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+except ImportError:  # pragma: no cover
+    pass
+
 ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "raw_pic"          # 原圖（gitignore，永遠不修改）
+LOCAL_SETTINGS = ROOT / "local_settings.json"   # 每台電腦自己的設定（gitignore）
+
+
+def _raw_path() -> Path:
+    """原圖資料夾的位置：環境變數 LCT_RAW_PIC ＞ local_settings.json 的 raw_pic ＞ 專案裡的 raw_pic/。
+
+    兩台電腦都要編輯時，raw_pic 放在 Synology（Synology Drive 雙向同步；Google Drive 等也可以），
+    用 `uv run lct-web raw "<同步資料夾>"` 設定位置。
+    """
+    import os
+    p = os.environ.get("LCT_RAW_PIC")
+    if not p and LOCAL_SETTINGS.exists():
+        try:
+            p = json.loads(LOCAL_SETTINGS.read_text(encoding="utf-8")).get("raw_pic")
+        except (OSError, ValueError):
+            p = None
+    return Path(p).expanduser() if p else ROOT / "raw_pic"
+
+
+RAW = _raw_path()               # 原圖（不進 git，永遠不修改）
+RAW_SUBDIRS = ("member", "instrument", "Outings & Gatherings")   # 用來確認 RAW 位置是對的
+
+
+class RawMissing(Exception):
+    """找不到原圖資料夾：停止 optimize，避免把網站照片當成「原圖被刪了」而清掉。"""
+
+
+def check_raw() -> None:
+    if not RAW.is_dir():
+        raise RawMissing(f"找不到原圖資料夾 {RAW}。如果原圖放在 Synology，請確認 Synology Drive 已經開啟、連上 NAS、同步完成。"
+                         "（為了安全，這次沒有更新任何網站照片）")
+    if not any((RAW / d).is_dir() for d in RAW_SUBDIRS):
+        raise RawMissing(f"原圖資料夾 {RAW} 裡面沒有 member、instrument 等資料夾，位置可能設錯了。"
+                         "（為了安全，這次沒有更新任何網站照片）")
+
+
 CONTENT = ROOT / "content"      # 說明檔（人寫）
 DOCS = ROOT / "docs"            # 網站（GitHub Pages 部署這個資料夾）
 IMAGES = DOCS / "images"        # 產生的 WebP
 DATA = DOCS / "data"            # 產生的資料檔
 
-PHOTO_EXTS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"}
+PHOTO_EXTS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".heic", ".heif"}
+
+
+def nfc(s: str) -> str:
+    """統一 Unicode 組合方式：Mac 的中文／重音檔名是 NFD，說明檔裡打的是 NFC，不統一會「看起來一樣卻找不到」。"""
+    return unicodedata.normalize("NFC", s)
 
 # 壓縮規格（見 setting.md）
 WEBP_QUALITY = 88
@@ -50,7 +97,7 @@ class Notes:
 
 def _cells(line: str) -> list[str]:
     parts = line.strip().strip("|").split("|")
-    return [p.strip() for p in parts]
+    return [nfc(p.strip()) for p in parts]
 
 
 def parse_tables(md: Path) -> dict[str, list[dict[str, str]]]:
@@ -100,7 +147,7 @@ def photos_in(folder: Path) -> dict[str, list[Path]]:
     if folder.is_dir():
         for p in sorted(folder.iterdir()):
             if p.is_file() and p.suffix.lower() in PHOTO_EXTS:
-                out.setdefault(p.stem, []).append(p)
+                out.setdefault(nfc(p.stem), []).append(p)
     return out
 
 
@@ -207,8 +254,10 @@ def fmt_date(s: str) -> dict:
 
 
 def inline_html(text: str) -> str:
-    """說明檔文字 → HTML：先跳脫 & < >，再處理 [文字](網址)、**粗體**、*斜體*。"""
+    """說明檔文字 → HTML：先跳脫 & < >，再處理 [文字](網址)、**粗體**、*斜體*、~下標~、^上標^。"""
     s = html.escape(text, quote=False)
+    s = re.sub(r"~([^~\s]+)~", r"<sub>\1</sub>", s)
+    s = re.sub(r"\^([^\^\s]+)\^", r"<sup>\1</sup>", s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
                lambda m: f'<a href="{m.group(2).replace(chr(34), "%22")}" target="_blank" rel="noopener">{m.group(1)}</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)

@@ -101,86 +101,43 @@ a{color:inherit;text-decoration:none}
 }
 .btn-ghost:hover{border-color:rgba(255,255,255,.5);color:var(--white);transform:translateY(-2px);}
 
-/* ── HERO SCENE ── */
-.hero-scene{flex:1;position:relative;height:480px;min-width:280px;}
-
-/* Atom stage */
-.hs-stage{
-  position:absolute;inset:0;
-  display:flex;align-items:center;justify-content:center;
+/* ── HERO SCENE（WebGL 鈣鈦礦晶體，three.js；2026-12-18 由 prototype/perovskite_hero.html 移入）── */
+.hero-scene{flex:1;position:relative;height:520px;min-width:280px;}
+.hero-scene::before{ /* 晶體後方的柔和光暈 */
+  content:'';position:absolute;inset:-10%;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 52% 48%,rgba(91,79,207,.20),transparent 70%),
+    radial-gradient(closest-side at 60% 60%,rgba(245,166,35,.07),transparent 70%);
+  filter:blur(8px);
 }
-.hs-atom{
-  position:absolute;
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-  transition:transform .9s,opacity .7s;
-  will-change:transform,opacity;
+#hsScene{position:absolute;inset:0;}
+#hsScene canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y;outline:none;}
+#hsScene canvas.dragging{cursor:grabbing;}
+.hs-legend{
+  position:absolute;left:0;right:0;bottom:6px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  font-family:'Space Grotesk','Segoe UI',sans-serif;font-size:11px;letter-spacing:.08em;
+  opacity:0;transition:opacity 1s ease;
 }
-.atom-sphere{border-radius:50%;}
-.hs-a .atom-sphere{
-  width:72px;height:72px;
-  background:radial-gradient(circle at 35% 32%,#b0a5fb,#5B4FCF 55%,#271d7a);
-  box-shadow:0 0 32px rgba(91,79,207,.65),0 0 80px rgba(91,79,207,.18);
+.hs-legend.visible{opacity:1;}
+.hs-chip{
+  display:flex;align-items:center;gap:8px;padding:5px 12px;border-radius:20px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);
+  cursor:default;transition:background .2s,border-color .2s,color .2s;
 }
-.hs-b .atom-sphere{
-  width:54px;height:54px;
-  background:radial-gradient(circle at 35% 32%,#ffd87a,#F5A623 55%,#7a4600);
-  box-shadow:0 0 28px rgba(245,166,35,.65),0 0 64px rgba(245,166,35,.18);
-}
-.hs-x .atom-sphere{
-  width:40px;height:40px;
-  background:radial-gradient(circle at 35% 32%,#90f0ea,#2EC4B6 55%,#0a5650);
-  box-shadow:0 0 22px rgba(46,196,182,.65),0 0 56px rgba(46,196,182,.18);
-}
-.atom-tag{
-  font-family:'Space Grotesk','Segoe UI',sans-serif;
-  font-size:11px;font-weight:500;letter-spacing:.1em;
-  color:rgba(255,255,255,.72);
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-  padding:4px 12px;border-radius:20px;white-space:nowrap;
-}
-
-/* Flash */
-.hs-flash{
-  position:absolute;width:360px;height:360px;margin:-180px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.4) 22%,transparent 65%);
-  pointer-events:none;opacity:0;
-}
-@keyframes flashPop{
-  0%  {opacity:0;transform:scale(.25);}
-  12% {opacity:1;transform:scale(.85);}
-  100%{opacity:0;transform:scale(2.2);}
-}
-
-/* Crystal scene */
-.hs-crystal-scene{
-  position:absolute;inset:0;
-  opacity:0;transition:opacity 1s ease;pointer-events:none;
-}
-.hs-crystal-scene.visible{opacity:1;pointer-events:auto;}
-#hsCrystalCanvas{display:block;width:100%;height:100%;cursor:default;}
-
-/* Label */
+.hs-chip:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;}
+.hs-dot{width:9px;height:9px;border-radius:50%;}
 .hs-label{
-  position:absolute;bottom:12px;right:0;
-  font-family:'Space Grotesk','Segoe UI',sans-serif;
-  font-size:10px;letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(255,255,255,.32);
-  opacity:0;transition:opacity 1.2s ease .5s;pointer-events:none;
+  position:absolute;top:4px;right:0;font-family:'Space Grotesk','Segoe UI',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.32);opacity:0;transition:opacity .8s ease;pointer-events:none;
 }
 .hs-label.visible{opacity:1;}
-
-/* Tooltip */
 .hs-tip{
-  position:fixed;z-index:9000;
-  background:rgba(8,8,24,.93);border:1px solid rgba(255,255,255,.13);
-  padding:10px 16px;
-  font-family:'Space Grotesk','Segoe UI',sans-serif;
-  font-size:12px;color:rgba(255,255,255,.85);
-  max-width:240px;line-height:1.65;
-  pointer-events:none;opacity:0;transition:opacity .15s;
+  position:fixed;z-index:9000;background:rgba(8,8,24,.93);border:1px solid rgba(255,255,255,.13);
+  padding:10px 16px;font-family:'Space Grotesk','Segoe UI',sans-serif;font-size:12px;color:rgba(255,255,255,.85);
+  max-width:240px;line-height:1.65;pointer-events:none;opacity:0;transition:opacity .15s;
 }
 .hs-tip.show{opacity:1;}
+.hs-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-family:'Space Grotesk','Segoe UI',sans-serif;font-size:12px;}
 
 .scroll-cue{
   position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
@@ -334,6 +291,7 @@ footer{background:var(--ink);padding:72px 64px 0;}
 .footer-tuscany{color:var(--tuscany);opacity:.5;}
 </style>
 <link rel="stylesheet" href="css/mobile.css">
+<script src="js/i18n.js"></script>
 </head>
 <body data-page="home">
 
@@ -381,37 +339,22 @@ footer{background:var(--ink);padding:72px 64px 0;}
       </div>
     </div>
 
-    <!-- Right: animation scene -->
+    <!-- Right: WebGL 鈣鈦礦晶體（script type="module" 在頁尾） -->
     <div class="hero-scene">
-      <!-- Phase 1 & 2: Atom fly-in -->
-      <div class="hs-stage" id="hsStage">
-        <div class="hs-atom hs-a" id="atomA">
-          <div class="atom-sphere"></div>
-          <div class="atom-tag">A · Cs⁺</div>
-        </div>
-        <div class="hs-atom hs-b" id="atomB">
-          <div class="atom-sphere"></div>
-          <div class="atom-tag">B · Pb²⁺</div>
-        </div>
-        <div class="hs-atom hs-x" id="atomX">
-          <div class="atom-sphere"></div>
-          <div class="atom-tag">X × 6 · I⁻</div>
-        </div>
-        <div class="hs-flash" id="hsFlash"></div>
+      <div id="hsScene"></div>
+      <div class="hs-fallback" id="hsFallback">ABX₃ Perovskite Structure</div>
+      <div class="hs-label" id="hsLabel">ABX₃ Perovskite · Unit Cell</div>
+      <div class="hs-legend" id="hsLegend">
+        <div class="hs-chip" data-type="A"><span class="hs-dot" style="background:#6A5CE0"></span>A · Cs⁺ / MA⁺ / FA⁺</div>
+        <div class="hs-chip" data-type="B"><span class="hs-dot" style="background:#F5A623"></span>B · Pb²⁺ / Sn²⁺</div>
+        <div class="hs-chip" data-type="X"><span class="hs-dot" style="background:#2EC4B6"></span>X · I⁻ / Br⁻</div>
       </div>
-
-      <!-- Phase 3: 3D crystal -->
-      <div class="hs-crystal-scene" id="hsCrystalScene">
-        <canvas id="hsCrystalCanvas"></canvas>
-      </div>
-
-      <div class="hs-label" id="hsLabel">ABX₃ Perovskite Structure</div>
     </div>
   </div>
 
   <div class="scroll-cue">
     <svg width="18" height="28" viewBox="0 0 18 28"><rect x="3" y="3" width="12" height="22" rx="6" stroke="white" stroke-width="1.5" fill="none"/><rect x="7.5" y="7" width="3" height="6" rx="1.5" fill="white"/></svg>
-    Scroll
+    <span>Scroll</span>
   </div>
 </div>
 
@@ -547,12 +490,332 @@ footer{background:var(--ink);padding:72px 64px 0;}
   </div>
 </footer>
 
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+// ══════════════════════════════════════════════
+//  PEROVSKITE ABX₃ — WebGL 晶體（three.js）
+//  原型：prototype/perovskite_hero.html（2026-12-18 移入；只保留 Unit cell）
+// ══════════════════════════════════════════════
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const T = s => (window.LCT ? window.LCT.t(s) : s);
+const host = document.getElementById('hsScene');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ── Renderer ─────────────────────────────────────────────
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' });
+} catch (e) {
+  document.getElementById('hsFallback').style.display = 'flex';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
+host.appendChild(renderer.domElement);
+const canvas = renderer.domElement;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.45;
+
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+const CAM_BASE = new THREE.Vector3(0, 0.35, 10.5);
+camera.position.copy(CAM_BASE);
+
+// ── Lights（固定在世界座標；晶體旋轉，高光位置不動）──
+const key = new THREE.DirectionalLight(0xfff0dd, 2.4);
+key.position.set(-4.5, 6, 6);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+Object.assign(key.shadow.camera, { left:-3.5, right:3.5, top:3.5, bottom:-3.5, near:1, far:20 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 4;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x8a7dff, 1.9); rim.position.set(5, 1.5, -6); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0x2ec4b6, 0.7); rim2.position.set(-6, -2, -4); scene.add(rim2);
+scene.add(new THREE.HemisphereLight(0xa8b8ff, 0x120a1e, 0.35));
+const core = new THREE.PointLight(0xffb347, 0, 0, 2);   // B 位光暈／生成閃光
+scene.add(core);
+
+const pivot = new THREE.Group();
+scene.add(pivot);
+
+// ── Palette & data ───────────────────────────────────────
+const COLORS = { A:0x6A5CE0, B:0xF5A623, X:0x2EC4B6 };
+const RADII  = { A:0.34, B:0.27, X:0.21 };
+const TIPS = {
+  A: 'A-site cation — large-radius ion (Cs⁺, MA⁺, FA⁺) filling the cavity between octahedra',
+  B: 'B-site cation — metal ion (Pb²⁺, Sn²⁺) at the octahedron centre, sets the optical bandgap',
+  X: 'X-site anion — halide (I⁻, Br⁻, Cl⁻) at the octahedron corners, tunes colour & band structure',
+};
+
+const mats = {};
+for (const t of 'ABX') mats[t] = new THREE.MeshPhysicalMaterial({
+  color:COLORS[t], roughness:0.28, metalness:0, clearcoat:1, clearcoatRoughness:0.1,
+  emissive:COLORS[t], emissiveIntensity:0.06,
+});
+const bondMat = new THREE.MeshStandardMaterial({ color:0xd8cfc0, roughness:0.32, metalness:0.75 });
+
+const sphereGeo = new THREE.SphereGeometry(1, 64, 48);
+const rodGeo = new THREE.CylinderGeometry(1, 1, 1, 24, 1, true); rodGeo.translate(0, 0.5, 0);
+const octGeo = new THREE.OctahedronGeometry(1, 0);
+const octEdgeGeo = new THREE.EdgesGeometry(octGeo);
+const UP = new THREE.Vector3(0, 1, 0);
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+
+function makeGlowTexture(){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(64,64,0,64,64,64);
+  gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.22,'rgba(255,255,255,.45)');
+  gr.addColorStop(.55,'rgba(255,255,255,.08)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0,0,128,128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const GLOW = makeGlowTexture();
+const glowMats = {};
+for (const t of 'ABX') glowMats[t] = new THREE.SpriteMaterial({
+  map:GLOW, color:COLORS[t], blending:THREE.AdditiveBlending, depthWrite:false, transparent:true, opacity:0.22,
+});
+const flash = new THREE.Sprite(new THREE.SpriteMaterial({
+  map:GLOW, color:0xffdca8, blending:THREE.AdditiveBlending, depthWrite:false, depthTest:false, transparent:true, opacity:0,
+}));
+flash.visible = false;
+scene.add(flash);
+
+// ── Easing ───────────────────────────────────────────────
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const win = (k,a,b) => clamp01((k-a)/(b-a));
+const smooth = x => x*x*(3-2*x);
+const easeOutCubic = x => 1 - Math.pow(1-x, 3);
+const easeOutBack = x => { const c1=1.4, c3=c1+1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+const randUnit = () => V(Math.random()-.5, Math.random()-.5, Math.random()-.5).normalize();
+
+// ── 結構：原子／鍵／半透明面，全部由一個建構參數 k∈[0,1] 驅動 ──
+const BUILD_TIME = reduceMotion ? 0.01 : 3.0;
+const hover = { A:0, B:0, X:0 };
+
+class Structure {
+  constructor(scale){
+    this.group = new THREE.Group(); this.group.scale.setScalar(scale); this.group.visible = false;
+    pivot.add(this.group);
+    this.atoms = []; this.rods = []; this.fades = [];
+    this.k = 0; this.target = 0; this.flashWin = null; this.coreSettle = 0;
+  }
+  addAtom(type, pos, a, b, from){
+    const m = new THREE.Mesh(sphereGeo, mats[type]);
+    m.castShadow = m.receiveShadow = true; m.userData.type = type; m.visible = false;
+    const s = new THREE.Sprite(glowMats[type]); s.visible = false;
+    this.group.add(m, s);
+    this.atoms.push({ m, s, type, base:pos.clone(), a, b, ph:Math.random()*100,
+      from: from ? from.clone() : pos.clone().multiplyScalar(2.6).add(randUnit().multiplyScalar(0.9)) });
+  }
+  addRod(p, q, rad, mat, a, b){
+    const m = new THREE.Mesh(rodGeo, mat);
+    const d = q.clone().sub(p);
+    m.position.copy(p); m.quaternion.setFromUnitVectors(UP, d.clone().normalize());
+    m.castShadow = mat === bondMat; m.receiveShadow = mat === bondMat; m.visible = false;
+    this.group.add(m); this.rods.push({ m, len:d.length(), rad, a, b });
+  }
+  addFade(obj, mat, max, a, b){ if (obj) this.group.add(obj); this.fades.push({ mat, max, a, b }); }
+  update(t, dt){
+    const diff = this.target - this.k;
+    this.k += Math.sign(diff) * Math.min(Math.abs(diff), dt / BUILD_TIME);
+    this.group.visible = this.k > 1e-4;
+    if (!this.group.visible) return;
+    const k = this.k;
+    for (const at of this.atoms){
+      const p = win(k, at.a, at.b);
+      at.m.visible = at.s.visible = p > 0;
+      if (!at.m.visible) continue;
+      at.m.position.lerpVectors(at.from, at.base, easeOutCubic(p));
+      if (!reduceMotion){                     // 輕微熱振動
+        const amp = 0.012 * p;
+        at.m.position.x += amp*Math.sin(t*2.1 + at.ph);
+        at.m.position.y += amp*Math.sin(t*2.6 + at.ph*1.7);
+        at.m.position.z += amp*Math.sin(t*1.8 + at.ph*2.3);
+      }
+      const hv = hover[at.type];
+      at.m.scale.setScalar(Math.max(1e-4, RADII[at.type] * easeOutBack(p) * (1 + 0.12*hv)));
+      at.s.position.copy(at.m.position);
+      at.s.scale.setScalar(RADII[at.type] * (3.4 + 1.8*hv) * p);
+    }
+    for (const r of this.rods){
+      const p = easeOutCubic(win(k, r.a, r.b));
+      r.m.visible = p > 0;
+      r.m.scale.set(r.rad, Math.max(1e-4, r.len*p), r.rad);
+    }
+    for (const f of this.fades) f.mat.opacity = f.max * smooth(win(k, f.a, f.b));
+  }
+  coreIntensity(){
+    if (!this.flashWin || !this.group.visible) return { light:0, flash:0 };
+    const p = win(this.k, ...this.flashWin);
+    const burst = this.target === 1 && !reduceMotion ? Math.sin(Math.PI*p) : 0;
+    return { light: this.coreSettle*smooth(p) + 26*burst, flash: burst };
+  }
+}
+
+function translucentOcta(pos, faceMat, lineMat){
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(octGeo, faceMat), new THREE.LineSegments(octEdgeGeo, lineMat));
+  g.position.copy(pos);
+  return g;
+}
+
+// ── Unit cell：A 在角落、B 在體心、X 在面心，加上 [BX6] 八面體 ──
+const unit = new Structure(1);
+{
+  const corners = [];
+  for (const x of [-1,1]) for (const y of [-1,1]) for (const z of [-1,1]) corners.push(V(x,y,z));
+  corners.forEach((p,i) => unit.addAtom('A', p, 0.02 + i*0.035, 0.34 + i*0.035));
+  const edgeMat = new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0, depthWrite:false });
+  let e = 0;
+  for (let i=0;i<8;i++) for (let j=i+1;j<8;j++){
+    const d = corners[i].clone().sub(corners[j]);
+    if (Math.abs(d.x)+Math.abs(d.y)+Math.abs(d.z) === 2){ unit.addRod(corners[i], corners[j], 0.012, edgeMat, 0.30 + e*0.015, 0.62 + e*0.015); e++; }
+  }
+  unit.addFade(null, edgeMat, 0.28, 0.30, 0.7);
+  unit.addAtom('B', V(0,0,0), 0.40, 0.56, V(0,0,0));
+  unit.flashWin = [0.40, 0.62]; unit.coreSettle = 3.2;
+  [V(1,0,0),V(-1,0,0),V(0,1,0),V(0,-1,0),V(0,0,1),V(0,0,-1)].forEach((p,i) => {
+    const a = 0.54 + i*0.025, b = a + 0.26;
+    unit.addAtom('X', p, a, b, V(0,0,0));            // X 從 B 長出來…
+    unit.addRod(V(0,0,0), p, 0.045, bondMat, a, b);  // …同時拉出鍵
+  });
+  const fm = new THREE.MeshPhysicalMaterial({
+    color:0xF5A623, roughness:0.15, metalness:0, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false,
+    emissive:0xF5A623, emissiveIntensity:0.15,
+  });
+  const lm = new THREE.LineBasicMaterial({ color:0xffd49a, transparent:true, opacity:0, depthWrite:false });
+  unit.addFade(translucentOcta(V(0,0,0), fm, lm), fm, 0.16, 0.78, 1.0);
+  unit.addFade(null, lm, 0.5, 0.78, 1.0);
+}
+
+// ── 旋轉：自動慢轉，可拖曳（有慣性）───────────────────────
+const AUTO = reduceMotion ? 0.06 : 0.26, REST_X = 0.36;
+let rotY = 0.55, rotX = REST_X, velY = AUTO, velX = 0, dragging = false, lastX = 0, lastY = 0, lastT = 0;
+canvas.addEventListener('pointerdown', e => {
+  dragging = true; canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging');
+  lastX = e.clientX; lastY = e.clientY; lastT = performance.now(); velY = velX = 0;
+  tip.classList.remove('show');
+});
+canvas.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const now = performance.now(), dts = Math.max(8, now - lastT) / 1000;
+  const dy = (e.clientY - lastY) * 0.005, dyaw = (e.clientX - lastX) * 0.008;
+  rotY += dyaw; rotX = Math.min(1.1, Math.max(-0.5, rotX + dy));
+  velY = velY*0.4 + (dyaw/dts)*0.6; velX = velX*0.4 + (dy/dts)*0.6;
+  lastX = e.clientX; lastY = e.clientY; lastT = now;
+});
+const endDrag = () => { dragging = false; canvas.classList.remove('dragging'); velY = Math.max(-6, Math.min(6, velY)); };
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+// 滑鼠在 hero 上移動時，鏡頭輕微視差
+const par = { x:0, y:0, tx:0, ty:0 };
+document.querySelector('.hero').addEventListener('pointermove', e => {
+  par.tx = (e.clientX / innerWidth - 0.5); par.ty = (e.clientY / innerHeight - 0.5);
+});
+
+// ── Hover／tooltip ───────────────────────────────────────
+const tip = document.createElement('div'); tip.className = 'hs-tip'; document.body.appendChild(tip);
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hoverType = null, chipType = null;
+canvas.addEventListener('pointermove', e => {
+  if (dragging || e.pointerType === 'touch') return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(unit.atoms.filter(a => a.m.visible).map(a => a.m), false)[0];
+  hoverType = hit ? hit.object.userData.type : null;
+  if (hoverType){
+    tip.textContent = T(TIPS[hoverType]);
+    tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY - 42) + 'px';
+    tip.classList.add('show'); canvas.style.cursor = 'pointer';
+  } else { tip.classList.remove('show'); canvas.style.cursor = ''; }
+});
+canvas.addEventListener('pointerleave', () => { hoverType = null; tip.classList.remove('show'); });
+document.querySelectorAll('.hs-chip').forEach(c => {
+  c.addEventListener('pointerenter', () => chipType = c.dataset.type);
+  c.addEventListener('pointerleave', () => chipType = null);
+});
+
+// ── Resize ───────────────────────────────────────────────
+function resize(){
+  const w = host.clientWidth || 460, h = host.clientHeight || 480;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w / h < 0.9 ? 34 : 28;   // 窄螢幕時拉遠一點，晶體不被裁到
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(host);
+resize();
+
+// ── Loop（hero 不在畫面上或分頁隱藏時暫停）───────────────
+const clock = new THREE.Clock();
+function frame(){
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+
+  if (!dragging){
+    velY += (AUTO - velY) * (1 - Math.exp(-dt*1.2));
+    rotY += velY * dt;
+    velX *= Math.exp(-dt*5);
+    rotX += velX * dt;
+    rotX += (REST_X - rotX) * (1 - Math.exp(-dt*0.8));
+  }
+  pivot.rotation.set(rotX, rotY, 0);
+
+  par.x += (par.tx - par.x) * (1 - Math.exp(-dt*3));
+  par.y += (par.ty - par.y) * (1 - Math.exp(-dt*3));
+  camera.position.set(CAM_BASE.x + par.x*0.9, CAM_BASE.y - par.y*0.6, CAM_BASE.z);
+  camera.lookAt(0, 0, 0);
+
+  const ht = hoverType || chipType;
+  for (const k of 'ABX'){
+    hover[k] += ((ht === k ? 1 : 0) - hover[k]) * (1 - Math.exp(-dt*10));
+    mats[k].emissiveIntensity = 0.06 + 0.4*hover[k];
+    glowMats[k].opacity = 0.22 + 0.35*hover[k];
+  }
+
+  unit.update(t, dt);
+  const c = unit.coreIntensity();
+  core.intensity = c.light;
+  flash.visible = c.flash > 0.001;
+  flash.material.opacity = c.flash * 0.9;
+  flash.scale.setScalar(0.5 + 3.5*c.flash);
+
+  renderer.render(scene, camera);
+}
+let onScreen = true;
+const setRunning = () => {
+  const run = onScreen && !document.hidden;
+  renderer.setAnimationLoop(run ? frame : null);
+  if (run) clock.getDelta();   // 跳過暫停的那段時間
+};
+new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; setRunning(); }).observe(host);
+document.addEventListener('visibilitychange', setRunning);
+
+// ── Start ────────────────────────────────────────────────
+setTimeout(() => {
+  unit.target = 1;
+  document.getElementById('hsLabel').classList.add('visible');
+  document.getElementById('hsLegend').classList.add('visible');
+}, reduceMotion ? 0 : 350);
+setRunning();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
-// ══════════════════════════════════════════════
-//  PEROVSKITE ABX₃ — THREE-PHASE ANIMATION
-// ══════════════════════════════════════════════
-
 // ── Stars ───────────────────────────────────
 (function(){
   const stars = document.getElementById('hsStars');
@@ -578,169 +841,6 @@ footer{background:var(--ink);padding:72px 64px 0;}
   stars.appendChild(frag);
 })();
 
-// ── Atom phase control ───────────────────────
-const atomA = document.getElementById('atomA');
-const atomB = document.getElementById('atomB');
-const atomX = document.getElementById('atomX');
-
-// Start off-screen
-atomA.style.cssText += ';transform:translate(-260px,-220px) scale(0.22);opacity:0;transition:none';
-atomB.style.cssText += ';transform:translate(260px,-220px) scale(0.22);opacity:0;transition:none';
-atomX.style.cssText += ';transform:translate(0,310px) scale(0.22);opacity:0;transition:none';
-
-// Phase 1: fly in with spring easing
-setTimeout(() => {
-  [atomA,atomB,atomX].forEach(el => {
-    el.style.transitionTimingFunction = 'cubic-bezier(.34,1.56,.64,1)';
-    el.style.transitionDuration = '.95s';
-    el.style.opacity = '1';
-  });
-  atomA.style.transitionDelay = '.05s';
-  atomB.style.transitionDelay = '.2s';
-  atomX.style.transitionDelay = '.35s';
-  atomA.style.transform = 'translate(-92px,0) scale(1)';
-  atomB.style.transform = 'translate(92px,0) scale(1)';
-  atomX.style.transform = 'translate(0,95px) scale(1)';
-}, 80);
-
-// Phase 2: converge
-setTimeout(() => {
-  [atomA,atomB,atomX].forEach(el => {
-    el.style.transitionTimingFunction = 'cubic-bezier(.55,0,1,.45)';
-    el.style.transitionDuration = '.6s';
-    el.style.transitionDelay = '0s';
-    el.style.transform = 'translate(0,0) scale(0.15)';
-    el.style.opacity = '0';
-  });
-  atomB.style.transitionDelay = '.06s';
-  atomX.style.transitionDelay = '.12s';
-}, 1500);
-
-// Flash
-setTimeout(() => {
-  document.getElementById('hsFlash').style.animation = 'flashPop .85s ease-out forwards';
-}, 2680);
-
-// Phase 3: crystal
-setTimeout(() => {
-  document.getElementById('hsStage').style.display = 'none';
-  document.getElementById('hsCrystalScene').classList.add('visible');
-  document.getElementById('hsLabel').classList.add('visible');
-  requestAnimationFrame(renderCrystal);
-}, 3100);
-
-// ── Canvas Crystal ───────────────────────────
-const CUBE = 96;
-const cvs = document.getElementById('hsCrystalCanvas');
-const ctx2 = cvs.getContext('2d');
-const crystalScene = document.getElementById('hsCrystalScene');
-
-function resizeCrystalCanvas(){
-  cvs.width  = crystalScene.clientWidth  || 460;
-  cvs.height = crystalScene.clientHeight || 480;
-}
-resizeCrystalCanvas();
-window.addEventListener('resize', resizeCrystalCanvas);
-
-// Atom positions
-const atomDefs = [];
-for (const x of [-CUBE,CUBE]) for (const y of [-CUBE,CUBE]) for (const z of [-CUBE,CUBE])
-  atomDefs.push({x,y,z,type:'A'});
-atomDefs.push({x:0,y:0,z:0,type:'B'});
-for (const [x,y,z] of [[-CUBE,0,0],[CUBE,0,0],[0,-CUBE,0],[0,CUBE,0],[0,0,-CUBE],[0,0,CUBE]])
-  atomDefs.push({x,y,z,type:'X'});
-
-// 12 cube edges
-const EDGES=[];
-for (let i=0;i<8;i++) for (let j=i+1;j<8;j++) {
-  const a=atomDefs[i],b=atomDefs[j];
-  if ((a.x!==b.x?1:0)+(a.y!==b.y?1:0)+(a.z!==b.z?1:0)===1) EDGES.push([i,j]);
-}
-
-const ASTYLES = {
-  A: {r:14,  inner:'#ccc4ff', mid:'#5B4FCF', outer:'#18104a', glow:'rgba(91,79,207,.9)'   },
-  B: {r:12,  inner:'#ffe8a8', mid:'#F5A623', outer:'#4a2600', glow:'rgba(245,166,35,.95)' },
-  X: {r:8.5, inner:'#b0f5ef', mid:'#2EC4B6', outer:'#043530', glow:'rgba(46,196,182,.9)'  },
-};
-const ATIPS = {
-  A: 'A-site cation — large-radius ion (Cs⁺, MA⁺, FA⁺) at cube corners',
-  B: 'B-site cation — metal ion (Pb²⁺, Sn²⁺) at body centre, sets optical bandgap',
-  X: 'X-site anion — halide (I⁻, Br⁻, Cl⁻) at face centres, tunes colour & band structure',
-};
-
-// Fixed world-space light direction (normalised, points upper-left-front)
-const LX=-0.55, LY=-0.65;
-let rotY3=0, lastTs3=null, hovAtom=null;
-
-function proj3(px,py,pz,scale) {
-  const cosY=Math.cos(rotY3), sinY=Math.sin(rotY3);
-  const rx=px*cosY+pz*sinY, rz0=-px*sinY+pz*cosY;
-  const TILT=-18*Math.PI/180, cosX=Math.cos(TILT), sinX=Math.sin(TILT);
-  const ry2=py*cosX-rz0*sinX, rz2=py*sinX+rz0*cosX;
-  const fov=900/(900+rz2);
-  return {sx:cvs.width/2+rx*fov*scale, sy:cvs.height/2+ry2*fov*scale, sz:rz2, fov};
-}
-
-function renderCrystal(ts) {
-  if (lastTs3!==null) rotY3+=(ts-lastTs3)/1000*(2*Math.PI/14);
-  lastTs3=ts;
-  ctx2.clearRect(0,0,cvs.width,cvs.height);
-  const breath=1+0.04*(0.5-0.5*Math.cos(rotY3*2));
-  const proj=atomDefs.map((a,i)=>({...a,idx:i,...proj3(a.x,a.y,a.z,breath)}));
-
-  // Bonds
-  ctx2.lineCap='round';
-  EDGES.forEach(([i,j])=>{
-    const a=proj[i],b=proj[j];
-    const alpha=0.09+0.19*(1-Math.min(1,Math.max(-1,(a.sz+b.sz)*0.5/CUBE)));
-    ctx2.beginPath(); ctx2.moveTo(a.sx,a.sy); ctx2.lineTo(b.sx,b.sy);
-    ctx2.strokeStyle=`rgba(255,255,255,${alpha.toFixed(2)})`; ctx2.lineWidth=1.5; ctx2.stroke();
-  });
-
-  // Atoms (back → front)
-  [...proj].sort((a,b)=>a.sz-b.sz).forEach(a=>{
-    const s=ASTYLES[a.type], r=s.r*a.fov*breath;
-    const hlx=a.sx+LX*r*0.44, hly=a.sy+LY*r*0.44;
-    // Diffuse sphere gradient
-    const gd=ctx2.createRadialGradient(hlx,hly,0,a.sx,a.sy,r);
-    gd.addColorStop(0,s.inner); gd.addColorStop(0.42,s.mid); gd.addColorStop(1,s.outer);
-    ctx2.save();
-    ctx2.shadowColor=s.glow; ctx2.shadowBlur=r*(a.idx===hovAtom?3:0.9);
-    ctx2.beginPath(); ctx2.arc(a.sx,a.sy,r,0,Math.PI*2); ctx2.fillStyle=gd; ctx2.fill();
-    ctx2.restore();
-    // Specular highlight
-    const gs=ctx2.createRadialGradient(hlx,hly,0,hlx,hly,r*0.68);
-    gs.addColorStop(0,'rgba(255,255,255,0.75)');
-    gs.addColorStop(0.45,'rgba(255,255,255,0.15)');
-    gs.addColorStop(1,'rgba(255,255,255,0)');
-    ctx2.beginPath(); ctx2.arc(a.sx,a.sy,r,0,Math.PI*2); ctx2.fillStyle=gs; ctx2.fill();
-  });
-  requestAnimationFrame(renderCrystal);
-}
-
-// ── Tooltip ──────────────────────────────────
-const tip = document.createElement('div');
-tip.className = 'hs-tip';
-document.body.appendChild(tip);
-cvs.addEventListener('mousemove', e=>{
-  const rect=cvs.getBoundingClientRect();
-  const mx=(e.clientX-rect.left)*(cvs.width/rect.width);
-  const my=(e.clientY-rect.top)*(cvs.height/rect.height);
-  const breath=1+0.04*(0.5-0.5*Math.cos(rotY3*2));
-  const proj=atomDefs.map((a,i)=>({...a,idx:i,...proj3(a.x,a.y,a.z,breath)}));
-  let found=null;
-  for (const a of [...proj].sort((a,b)=>b.sz-a.sz)) {
-    const r=ASTYLES[a.type].r*a.fov*breath, dx=mx-a.sx, dy=my-a.sy;
-    if (dx*dx+dy*dy<r*r){found=a;break;}
-  }
-  hovAtom=found?found.idx:null;
-  if(found){
-    tip.textContent=ATIPS[found.type];
-    tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY-42)+'px';
-    tip.classList.add('show'); cvs.style.cursor='pointer';
-  } else { tip.classList.remove('show'); cvs.style.cursor='default'; }
-});
-cvs.addEventListener('mouseleave',()=>{tip.classList.remove('show');hovAtom=null;});
 
 // ── Nav ──────────────────────────────────────
 const navbar = document.getElementById('navbar');
@@ -792,6 +892,12 @@ document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.o
     { id:'tandem',label:['Tandem'],                  r:32, grad:true,      tip:'Perovskite / organic tandem solar cells exceeding single-junction limits',  fixed:true },
     { id:'moon',  label:['🌱 Grow Me','on Moon'],    r:32, grad:true,      tip:'Lunar agriculture lighting — photovoltaics for space exploration',          fixed:true },
   ];
+
+  // 中文版的圓圈文字（tooltip 由 js/i18n.js 的字典翻譯）
+  const LABEL_ZH = {
+    pvsk:['鈣鈦礦','(PVSK)'], opv:['有機光電','(OPV)'], solar:['太陽能電池','⭐'], photo:['光偵測器'],
+    hydro:['光催化','產氫'], water:['水下','應用'], tandem:['疊層電池'], moon:['🌱 月球','種植'],
+  };
 
   const LINKS = [
     { source:'pvsk', target:'opv',    sw:3,   color:'#999',     dash:false },
@@ -872,7 +978,7 @@ document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.o
       })
     )
     .on('mouseover', function(e, d){
-      tip.html(d.tip).style('opacity',1)
+      tip.html(LCT.t(d.tip)).style('opacity',1)
         .style('left',(e.clientX+16)+'px').style('top',(e.clientY-10)+'px');
       d3.select(this).select('.nc').transition().duration(180).attr('r', d.r*1.15);
     })
@@ -923,7 +1029,7 @@ document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.o
 
   // labels
   nodeG.each(function(d){
-    const lines = d.label, lh = 14, tot = (lines.length-1)*lh;
+    const lines = (LCT.zh && LABEL_ZH[d.id]) || d.label, lh = 14, tot = (lines.length-1)*lh;
     const txt = d3.select(this).append('text')
       .attr('text-anchor','middle').attr('dominant-baseline','central')
       .attr('fill','#fff').attr('pointer-events','none')

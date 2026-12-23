@@ -214,6 +214,7 @@ footer{
 
 </style>
 <link rel="stylesheet" href="css/mobile.css">
+<script src="js/i18n.js"></script>
 </head>
 <body data-page="news" class="">
 
@@ -301,15 +302,19 @@ footer{
 // ── 由 window.NEWS 畫出消息（資料來源：content/news.md → optimize；標題與內文已是 HTML）──
 (function renderNews(){
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('newsList').innerHTML = (window.NEWS || []).map((n, i) => `
+  // 中英切換：LCT.pick 有中文欄位（title_zh、body_zh）就用中文；日期中文顯示「2021 年 11 月」
+  document.getElementById('newsList').innerHTML = (window.NEWS || []).map((n, i) => {
+    const title = LCT.pick(n, 'title'), body = LCT.pick(n, 'body');
+    return `
       <div class="news-row reveal${i ? ' stagger-' + Math.min(i, 6) : ''}">
-        <div class="news-row-date">${esc(n.date)}</div>
-        <div class="news-row-tag-col">${n.tag ? `<span class="news-row-tag ${n.tagClass}">${esc(n.tag)}</span>` : ''}</div>
+        <div class="news-row-date">${esc(LCT.date({key: n.key, short: n.date}, 'short'))}</div>
+        <div class="news-row-tag-col">${n.tag ? `<span class="news-row-tag ${n.tagClass}">${esc(LCT.t(n.tag))}</span>` : ''}</div>
         <div>
-          <div class="news-row-title">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener" style="color:inherit;">${n.title}</a>` : n.title}</div>
-          ${n.body ? `<div class="news-row-body">${n.body}</div>` : ''}
+          <div class="news-row-title">${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener" style="color:inherit;">${title}</a>` : title}</div>
+          ${body ? `<div class="news-row-body">${body}</div>` : ''}
         </div>
-      </div>`).join('');
+      </div>`;
+  }).join('');
 })();
 </script>
 

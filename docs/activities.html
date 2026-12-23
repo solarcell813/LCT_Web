@@ -517,6 +517,7 @@ footer{
 
 </style>
 <link rel="stylesheet" href="css/mobile.css">
+<script src="js/i18n.js"></script>
 </head>
 <body data-page="activities">
 
@@ -801,13 +802,14 @@ const ACT = window.ACTIVITIES || {outings:[], exchange:[], visits:[], conference
 const actEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const actImg = (p, sizes, style) =>
   `<img src="${p.img}-800.webp" srcset="${p.img}-800.webp 800w, ${p.img}-1600.webp 1600w" sizes="${sizes}" alt="" loading="lazy"${style ? ` style="${style}"` : ''}>`;
-const actMeta = d => d.date ? `${actEsc(d.date.long)} · View Photos →` : 'View Photos →';
+// 中英切換：LCT.pick 有中文欄位就用中文；LCT.date 中文顯示「2023 年 2 月」；LCT.t 查 js/i18n.js 的字典
+const actMeta = d => d.date ? `${actEsc(LCT.date(d.date, 'long'))} · ${LCT.t('View Photos →')}` : LCT.t('View Photos →');
 
 (function renderActivities(){
   document.getElementById('outingGrid').innerHTML = ACT.outings.map((o, i) => `
       <div class="gallery-cell${o.layout ? ' ' + o.layout : ''} reveal stagger-${i % 3 + 1}" onclick="openOuting(${i})">
         ${actImg(o, '(max-width: 600px) 100vw, 33vw', 'width:100%;height:100%;object-fit:cover;')}
-        <div class="gallery-caption">${actEsc(o.title)} · ${actEsc(o.date.ym)}</div>
+        <div class="gallery-caption">${actEsc(LCT.pick(o, 'title'))} · ${actEsc(o.date.ym)}</div>
       </div>`).join('');
 
   document.getElementById('exchGrid').insertAdjacentHTML('afterbegin', ACT.exchange.map((d, i) => `
@@ -817,7 +819,7 @@ const actMeta = d => d.date ? `${actEsc(d.date.long)} · View Photos →` : 'Vie
         </div>
         <div class="exchange-body">
           <div class="exchange-title">${actEsc(d.name)}</div>
-          <p class="exchange-desc">${actEsc(d.desc)}</p>
+          <p class="exchange-desc">${actEsc(LCT.pick(d, 'desc'))}</p>
           <div class="exchange-meta">${actMeta(d)}</div>
         </div>
       </div>`).join(''));
@@ -838,9 +840,9 @@ const actMeta = d => d.date ? `${actEsc(d.date.long)} · View Photos →` : 'Vie
         <div class="conf-dot-col"><div class="conf-dot"></div><div class="conf-line"></div></div>
         <div>
           <div class="conf-title">${actEsc(c.title)}</div>
-          <div class="conf-meta">${actEsc([c.place, c.date.long].filter(Boolean).join(' · '))}</div>
+          <div class="conf-meta">${actEsc([c.place, LCT.date(c.date, 'long')].filter(Boolean).join(' · '))}</div>
           <div class="conf-tags">${c.tags.map(t => `<span class="conf-tag">${actEsc(t)}</span>`).join('')}</div>
-          <div class="conf-detail-hint">▸ View Details</div>
+          <div class="conf-detail-hint">${LCT.t('▸ View Details')}</div>
         </div>
       </div>`).join('');
 })();
@@ -909,7 +911,7 @@ function closePhoto() {
 // ── Outings Lightbox ────────────────────────────────────────
 function openOuting(i) {
   const o = ACT.outings[i];
-  openPhoto(`${o.title} · ${o.date.ym}`, `${o.img}-1600.webp`);
+  openPhoto(`${LCT.pick(o, 'title')} · ${o.date.ym}`, `${o.img}-1600.webp`);
 }
 
 // ── Conference Modal ────────────────────────────────────────
@@ -918,8 +920,8 @@ function openConf(i) {
   if (!d) return;
   document.getElementById('cmodYr').textContent  = d.date.ym;
   document.getElementById('cmodTtl').textContent = d.title;
-  document.getElementById('cmodMt').textContent  = [d.place, d.date.long].filter(Boolean).join(' · ');
-  document.getElementById('cmodDs').textContent  = d.desc;
+  document.getElementById('cmodMt').textContent  = [d.place, LCT.date(d.date, 'long')].filter(Boolean).join(' · ');
+  document.getElementById('cmodDs').textContent  = LCT.pick(d, 'desc');
   document.getElementById('cmodTgs').innerHTML   = d.tags.map(t=>`<span class="cmod-tg">${actEsc(t)}</span>`).join('');
   const imgEl = document.getElementById('cmodImg');
   if (d.photos.length > 0) {
@@ -947,7 +949,7 @@ function closeConf() {
 function openExch(id) {
   const d = ACT.exchange.concat(ACT.visits).find(x => x.id === id);
   if (!d) return;
-  document.getElementById('exchDate').textContent = d.date ? d.date.long : '';
+  document.getElementById('exchDate').textContent = d.date ? LCT.date(d.date, 'long') : '';
   document.getElementById('exchName').textContent = d.name;
   document.getElementById('exchFrom').textContent = d.frm;
   const photosEl = document.getElementById('exchPhotos');

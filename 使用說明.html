@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCT 網站更新流程｜使用說明</title>
+<style>
+:root{--ink:#1B2430;--paper:#F6F4EF;--paper2:#EAE6DC;--card:#FDFCF9;--line:#D6CFC1;--muted:#55606E;--blue:#2F6FB3;--orange:#B4531B;--gold:#F2C766;--code:#1F2329;--blue-l:#E3ECF6;--orange-l:#F8E9DF;--dark-acc:#F0A877}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--paper2);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:18px;line-height:1.7}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.86em;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:1px 8px}
+
+/* 畫面：固定 1600×900，依視窗等比縮放 */
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;}
+.slide{position:absolute;inset:0;padding:76px 150px 104px;background:var(--paper);display:none;flex-direction:column;overflow:hidden}
+.slide.alt{background:var(--paper2)}
+.slide.dark{background:var(--ink);color:#fff}
+.slide.on{display:flex}
+
+.kicker{color:var(--orange);font-weight:700;font-size:17px;letter-spacing:4px}
+.dark .kicker{color:var(--dark-acc)}
+h1{font-size:72px;line-height:1.18;margin:18px 0 26px}
+h2{font-size:42px;line-height:1.25;margin:10px 0 14px}
+h3{font-size:22px;margin:0 0 8px}
+.lead{font-size:20px;color:var(--muted);max-width:980px;margin:0}
+.dark .lead{color:#C5CBD3}
+.small{font-size:17px;color:var(--muted)}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* 進場：目前這一頁的元素依序上浮淡入 */
+.in{opacity:0;transform:translateY(18px)}
+.on .in{animation:up .6s ease forwards;animation-delay:calc(var(--d,0) * .12s)}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* badge */
+.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none}
+.badge svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge.b{background:var(--blue-l);color:var(--blue)}
+.badge.o{background:var(--orange-l);color:var(--orange)}
+.badge.big{width:96px;height:96px}.badge.big svg{width:44px;height:44px}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 30px}
+.card p{margin:6px 0 0;color:var(--muted)}
+.pill{display:inline-block;padding:2px 14px;border-radius:999px;font-size:15px;font-weight:700;background:var(--blue-l);color:var(--blue)}
+.pill.o{background:var(--orange-l);color:var(--orange)}
+
+/* 流程圖 */
+.flow{display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr 80px 1fr;align-items:center;margin-top:20px}
+.node{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:30px 18px;text-align:center;min-height:230px;display:flex;flex-direction:column;align-items:center}
+.node.hl{border-color:var(--orange)}
+.node .t{font-weight:700;font-size:24px;margin-top:16px}
+.node .d{font-size:17px;color:var(--muted);margin-top:6px}
+.arrow{position:relative;height:4px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px);background-size:18px 4px}
+.on .arrow{animation:flow 1s linear infinite}
+.arrow::after{content:"";position:absolute;right:-2px;top:-6px;border:8px solid transparent;border-left:10px solid var(--line);border-right:0}
+.arrow i{position:absolute;top:-5px;left:0;width:14px;height:14px;border-radius:50%;background:var(--orange);opacity:0}
+.on .arrow i{animation:dot 2.4s ease-in-out infinite;animation-delay:var(--dd,0s)}
+@keyframes flow{to{background-position:18px 0}}
+@keyframes dot{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
+.flow-note{display:grid;grid-template-columns:1fr 80px 1fr 80px 1fr 80px 1fr;margin-top:18px}
+.flow-note div{text-align:center;font-size:16px;font-weight:700;padding-top:10px}
+.flow-note .here{grid-column:1 / span 5;border-top:2px solid var(--blue);color:var(--blue)}
+.flow-note .there{grid-column:7;border-top:2px solid var(--orange);color:var(--orange)}
+
+/* 步驟頁：左文字、右示意畫面 */
+.step{flex:1;display:grid;grid-template-columns:1fr 640px;gap:70px;align-items:center}
+.num{width:72px;height:72px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:30px;display:grid;place-items:center;margin-bottom:22px}
+.step h2{font-size:46px}
+.step p{font-size:20px;color:var(--muted);margin:0 0 14px}
+.step b{color:var(--ink)}
+
+/* 示意畫面（不是截圖，是簡化的介面） */
+.mock{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.mock .bar{height:52px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 20px;font-weight:700;font-size:16px}
+.mock .bar .dot{width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.mock .bar .sp{flex:1}
+.mock .body{padding:24px}
+.mbtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:4px 16px;font-size:15px;background:var(--card);font-weight:400}
+.mbtn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.mbtn .n{background:#fff;color:var(--blue);border-radius:999px;padding:0 7px;font-size:13px;font-weight:700}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mcard{border:2px solid var(--line);border-radius:16px;padding:16px;font-weight:700;font-size:16px}
+.mcard .badge{width:40px;height:40px;margin-bottom:10px}.mcard .badge svg{width:20px;height:20px}
+.mcard.pick{border-color:var(--blue)}
+.mfield{margin-bottom:14px}
+.mfield .l{font-size:14px;font-weight:700;margin-bottom:4px}
+.mfield .l em{color:var(--orange);font-style:normal}
+.minput{border:2px solid var(--line);border-radius:10px;height:40px;padding:0 12px;display:flex;align-items:center;font-size:16px;background:#fff}
+.mph{display:flex;gap:10px}
+.mph div{width:84px;height:84px;border-radius:12px}
+.mph .img{background:linear-gradient(135deg,#C9D6E3,#8FA7BF)}
+.mph .add{border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center}
+.cursor{position:absolute;width:22px;height:22px;opacity:0}
+.cursor svg{width:22px;height:22px;fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.on .cursor{animation:cur 2.4s ease 0.8s infinite}
+@keyframes cur{0%{opacity:0;transform:translate(-40px,40px)}30%{opacity:1;transform:none}60%{opacity:1;transform:scale(.85)}75%{transform:none}100%{opacity:0}}
+
+/* 打字效果 */
+.type{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid var(--blue);width:0;vertical-align:bottom}
+.on .type{animation:type 2s steps(11) .9s forwards,caret .8s step-end infinite}
+@keyframes type{to{width:11ch}}
+@keyframes caret{50%{border-color:transparent}}
+
+/* 卡片格 */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.task .badge{margin-bottom:18px}
+.task ol{margin:10px 0 0;padding-left:22px;font-size:18px;color:var(--muted)}
+.task ol li{margin:6px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.tip{border-radius:20px;padding:30px;background:var(--blue-l)}
+.tip.warn{background:var(--orange-l)}
+.tip h3{font-size:24px}
+.tip p{margin:8px 0 0;font-size:18px}
+
+/* 終端機 */
+.term{background:var(--code);color:#E8E6E1;border-radius:20px;padding:22px 26px;position:relative;font-family:"JetBrains Mono",Consolas,monospace;font-size:17px;line-height:1.9;white-space:pre}
+.term .c{color:#8C96A3}
+.copy{position:absolute;top:14px;right:14px;border:1.5px solid #4A525D;background:transparent;color:#E8E6E1;border-radius:10px;padding:4px 14px;cursor:pointer;font:15px "Noto Sans TC",sans-serif}
+.copy:hover{border-color:#E8E6E1}
+.behind{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:center;margin:34px 0 30px}
+.behind .card{text-align:center;padding:24px 16px}
+.folder{width:38px;height:28px;background:var(--gold);border-radius:4px;position:relative;margin:0 auto 12px}
+.folder::before{content:"";position:absolute;left:0;top:-6px;width:15px;height:8px;background:var(--gold);border-radius:3px 3px 0 0}
+
+/* 導覽 */
+#nav{position:fixed;right:24px;bottom:24px;display:flex;align-items:center;gap:10px;z-index:10}
+#nav button{width:48px;height:48px;border-radius:16px;border:2px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+#nav button:hover{border-color:var(--ink)}
+#nav button:disabled{opacity:.35;cursor:default}
+#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#page{font-size:15px;color:var(--muted);min-width:64px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:var(--orange);transition:width .35s ease;z-index:10}
+#hint{position:fixed;left:24px;bottom:30px;font-size:14px;color:var(--muted);z-index:10}
+
+@media (prefers-reduced-motion:reduce){
+  .in{opacity:1;transform:none}.on .in{animation:none}
+  .on .arrow,.on .arrow i,.on .cursor{animation:none}
+  .type{width:auto;border:0}.on .type{animation:none}
+  #bar{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 封面 -->
+<div class="slide dark">
+  <div class="fill">
+    <div class="kicker in">LCT LAB WEBSITE · 使用說明</div>
+    <h1 class="in" style="--d:1">在網頁上填資料，<br>就能更新實驗室網站</h1>
+    <p class="lead in" style="--d:2">不用寫程式、不用碰資料夾。用左右鍵或右下角的按鈕翻頁。</p>
+  </div>
+</div>
+
+<!-- 2 流程總覽 -->
+<div class="slide">
+  <div class="kicker in">OVERVIEW</div>
+  <h2 class="in" style="--d:1">整個流程只有四步</h2>
+  <p class="lead in" style="--d:2">前三步都只發生在這台電腦上，按了「發布」才會上線。</p>
+  <div class="fill">
+    <div class="flow in" style="--d:3">
+      <div class="node">
+        <div class="badge b"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="t">填資料</div><div class="d">選類別，打字、<br>拖照片進去</div>
+      </div>
+      <div class="arrow"><i></i></div>
+      <div class="node">
+        <div class="badge b"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></div>
+        <div class="t">儲存</div><div class="d">自動壓縮照片、<br>整理好網站</div>
+      </div>
+      <div class="arrow"><i style="--dd:.8s"></i></div>
+      <div class="node">
+        <div class="badge b"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="t">預覽</div><div class="d">在這台電腦上<br>先看看長怎樣</div>
+      </div>
+      <div class="arrow"><i style="--dd:1.6s"></i></div>
+      <div class="node hl">
+        <div class="badge o"><svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></div>
+        <div class="t">發布</div><div class="d">上傳到 GitHub，<br>1–2 分鐘後上線</div>
+      </div>
+    </div>
+    <div class="flow-note in" style="--d:4"><div class="here">只改這台電腦（可以隨時修改、取消）</div><div class="there">所有人看得到</div></div>
+  </div>
+</div>
+
+<!-- 3 步驟 1 -->
+<div class="slide alt">
+  <div class="kicker in">STEP 1</div>
+  <div class="step">
+    <div>
+      <div class="num in" style="--d:1">1</div>
+      <h2 class="in" style="--d:2">打開更新工具</h2>
+      <p class="in" style="--d:3">雙擊專案資料夾裡的 <code>更新網站.command</code>，瀏覽器會自動打開更新工具。</p>
+      <p class="in" style="--d:4">Mac 第一次打開時要<b>按右鍵 →「打開」</b>，之後雙擊就可以。<br>Windows 電腦用 <code>更新網站.bat</code>。</p>
+      <p class="small in" style="--d:5">用完直接關掉跳出來的終端機視窗。</p>
+    </div>
+    <div class="in" style="--d:3;position:relative">
+      <div class="mock">
+        <div class="bar">LCT_Web</div>
+        <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center;font-size:15px">
+          <div><div class="folder"></div>content</div>
+          <div><div class="folder"></div>docs</div>
+          <div><div class="folder"></div>raw_pic</div>
+          <div style="grid-column:2;border:2px solid var(--blue);border-radius:14px;padding:12px 6px;position:relative">
+            <div class="badge b" style="width:48px;height:48px;margin:0 auto 8px"><svg viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M5 3l14 9-14 9z"/></svg></div>
+            <b>更新網站.command</b>
+            <div class="cursor" style="right:20px;bottom:14px"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 步驟 2 -->
+<div class="slide alt">
+  <div class="kicker in">STEP 2</div>
+  <div class="step">
+    <div>
+      <div class="num in" style="--d:1">2</div>
+      <h2 class="in" style="--d:2">選類別 → 新增</h2>
+      <p class="in" style="--d:3">首頁有五個類別：<b>成員、活動、新聞、儀器、論文</b>。</p>
+      <p class="in" style="--d:4">點進去後按右上角「＋ 新增」；想改舊資料，就按那一列的「修改」。</p>
+      <p class="small in" style="--d:5">例：新增一位碩士生 → 點「成員」→「＋ 新增成員」。</p>
+    </div>
+    <div class="in" style="--d:3;position:relative">
+      <div class="mock">
+        <div class="bar"><span class="dot"></span>LCT 網站更新工具<span class="sp"></span><span class="mbtn">預覽網站</span><span class="mbtn p">發布 <span class="n">0</span></span></div>
+        <div class="body">
+          <div style="font-weight:700;font-size:22px;margin-bottom:16px">要更新網站的哪個部分？</div>
+          <div class="mcards">
+            <div class="mcard pick" style="position:relative"><div class="badge b"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>成員
+              <div class="cursor" style="right:14px;bottom:10px"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg></div></div>
+            <div class="mcard"><div class="badge o"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>活動</div>
+            <div class="mcard"><div class="badge b"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2z"/></svg></div>新聞</div>
+            <div class="mcard"><div class="badge o"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20a1 1 0 0 0 .9 1.5h14.2A1 1 0 0 0 20 20l-6-11V3"/></svg></div>儀器</div>
+            <div class="mcard"><div class="badge b"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg></div>論文</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 步驟 3 -->
+<div class="slide alt">
+  <div class="kicker in">STEP 3</div>
+  <div class="step">
+    <div>
+      <div class="num in" style="--d:1">3</div>
+      <h2 class="in" style="--d:2">填資料、放照片 → 儲存</h2>
+      <p class="in" style="--d:3">照欄位填，紅色星號 <b style="color:var(--orange)">*</b> 是必填。照片直接<b>拖進照片框</b>，jpg、png、iPhone 的 heic 都可以，不用自己縮小。</p>
+      <p class="in" style="--d:4">按「儲存」後，工具會自動壓縮照片、更新這台電腦上的網站。</p>
+      <p class="in" style="--d:5"><span class="pill">只改這台電腦</span></p>
+    </div>
+    <div class="in" style="--d:3">
+      <div class="mock">
+        <div class="bar">新增成員</div>
+        <div class="body">
+          <div class="mfield"><div class="l">分類 <em>*</em></div><div class="minput">碩士生 Master</div></div>
+          <div class="mfield"><div class="l">姓名 <em>*</em></div><div class="minput"><span class="type">Mei-Jhen Li</span></div></div>
+          <div class="mfield"><div class="l">大頭照</div><div class="mph"><div class="img"></div><div class="add">＋ 選照片</div></div></div>
+          <span class="mbtn p">儲存</span> <span class="mbtn">取消</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 步驟 4 -->
+<div class="slide alt">
+  <div class="kicker in">STEP 4</div>
+  <div class="step">
+    <div>
+      <div class="num in" style="--d:1">4</div>
+      <h2 class="in" style="--d:2">預覽網站</h2>
+      <p class="in" style="--d:3">按右上角「<b>預覽網站</b>」，會打開這台電腦上的網站。</p>
+      <p class="in" style="--d:4">確認照片、文字、順序都對。不對就回去修改，再儲存一次。</p>
+      <p class="small in" style="--d:5">順序用清單右邊的 ▲▼ 調整（新聞會自動依日期排序）。</p>
+    </div>
+    <div class="in" style="--d:3;position:relative">
+      <div class="mock">
+        <div class="bar"><span class="dot"></span>LCT 網站更新工具<span class="sp"></span><span class="mbtn" style="border-color:var(--blue);color:var(--blue);position:relative">預覽網站
+          <span class="cursor" style="right:-6px;bottom:-12px"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg></span></span><span class="mbtn p">發布 <span class="n">1</span></span></div>
+        <div class="body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center;font-size:14px">
+          <div><div style="height:110px;border-radius:12px;background:linear-gradient(135deg,#C9D6E3,#8FA7BF)"></div><b>Mei-Jhen Li</b><div class="small" style="font-size:13px">Master Student</div></div>
+          <div><div style="height:110px;border-radius:12px;background:var(--paper2)"></div><b>…</b></div>
+          <div><div style="height:110px;border-radius:12px;background:var(--paper2)"></div><b>…</b></div>
+          <div><div style="height:110px;border-radius:12px;background:var(--paper2)"></div><b>…</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7 步驟 5 -->
+<div class="slide alt">
+  <div class="kicker in">STEP 5</div>
+  <div class="step">
+    <div>
+      <div class="num in" style="--d:1">5</div>
+      <h2 class="in" style="--d:2">發布</h2>
+      <p class="in" style="--d:3">按右上角藍色的「<b>發布</b>」，數字是還沒發布的修改數。確認清單後按「發布」。</p>
+      <p class="in" style="--d:4">約 <b>1–2 分鐘</b>後線上網站更新，瀏覽器可能要重新整理才看得到。</p>
+      <p class="in" style="--d:5"><span class="pill o">所有人看得到</span></p>
+    </div>
+    <div class="in" style="--d:3">
+      <div class="mock">
+        <div class="bar">發布到網站</div>
+        <div class="body">
+          <div style="font-size:16px;color:var(--muted);margin-bottom:10px">會把這台電腦上的修改上傳到 GitHub：</div>
+          <ul style="margin:0 0 18px;padding-left:22px;font-size:16px"><li>新增成員「Mei-Jhen Li」</li><li>新增論文「…」</li></ul>
+          <div class="mfield"><div class="l">說明這次改了什麼（選填）</div><div class="minput" style="color:var(--muted)">留空 = 用上面的清單</div></div>
+          <span class="mbtn p">發布</span> <span class="mbtn">取消</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8 常見更新 -->
+<div class="slide">
+  <div class="kicker in">COMMON TASKS</div>
+  <h2 class="in" style="--d:1">常見的更新</h2>
+  <p class="lead in" style="--d:2">儀器、新聞也一樣：選類別 → 新增 → 填資料 → 儲存。</p>
+  <div class="fill">
+    <div class="grid4" style="margin-top:0">
+      <div class="card task in" style="--d:3">
+        <div class="badge b"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+        <h3>新成員</h3>
+        <ol><li>成員 → 新增成員</li><li>選分類、填英文姓名</li><li>放大頭照（直式最好）</li></ol>
+      </div>
+      <div class="card task in" style="--d:4">
+        <div class="badge o"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></div>
+        <h3>升級、畢業</h3>
+        <ol><li>成員 → 找到那個人 → 修改</li><li>「分類」改成博士生或已畢業</li><li>儲存（照片自動搬過去）</li></ol>
+      </div>
+      <div class="card task in" style="--d:5">
+        <div class="badge b"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+        <h3>新論文</h3>
+        <ol><li>論文 → 新增論文</li><li>填年份、標題、期刊、連結</li><li>自動排在那一年最上面</li></ol>
+      </div>
+      <div class="card task in" style="--d:6">
+        <div class="badge o"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <h3>活動照片</h3>
+        <ol><li>活動 → 選四個區塊之一</li><li>新增、填標題和日期</li><li>放照片；相簿可「設為封面」</li></ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 9 放心操作 -->
+<div class="slide alt">
+  <div class="kicker in">DON'T WORRY</div>
+  <h2 class="in" style="--d:1">放心操作</h2>
+  <p class="lead in" style="--d:2">改錯了不會怎樣，東西也不會真的不見。</p>
+  <div class="fill">
+    <div class="grid3" style="margin-top:0">
+      <div class="tip in" style="--d:3"><h3>儲存 ≠ 上線</h3><p>沒按「發布」之前，線上網站完全不會變。改錯了就再改一次。</p></div>
+      <div class="tip in" style="--d:4"><h3>刪除不會真的刪掉</h3><p>刪掉的照片會搬到 <code>.cache/trash/</code>；每次儲存前也會自動備份說明檔。</p></div>
+      <div class="tip warn in" style="--d:5"><h3>兩台電腦都能改</h3><p>Mac 和 Windows 都可以用。工具打開時會先下載最新版本；在另一台剛放照片的話，<b>等 Synology 同步完再發布</b>（工具會提醒）。</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 10 出問題時 -->
+<div class="slide alt">
+  <div class="kicker in">TROUBLESHOOTING</div>
+  <h2 class="in" style="--d:1">出問題時</h2>
+  <p class="lead in" style="--d:2">大部分訊息看得懂就照做；看不懂，截圖交給負責網站的人。</p>
+  <div class="fill">
+    <div class="grid3" style="margin-top:0">
+      <div class="tip in" style="--d:3"><h3>儲存後的「提醒」</h3><p>通常是「有舊照片沒用到」之類的提示，不影響網站，可以忽略。</p></div>
+      <div class="tip warn in" style="--d:4"><h3>發布失敗</h3><p>修改都還在電腦上，不會遺失。把畫面上的錯誤訊息截圖，交給負責網站的人。</p></div>
+      <div class="tip warn in" style="--d:5"><h3>右上角出現「⚠」</h3><p>「無法同步 GitHub」→ 檢查網路；「找不到原圖資料夾」→ 確認 Synology Drive 有開、連上 NAS。滑鼠移到那行字上可以看到詳細原因。</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 11 幕後 -->
+<div class="slide">
+  <div class="kicker in">BEHIND THE SCENES</div>
+  <h2 class="in" style="--d:1">工具在背後做了什麼</h2>
+  <p class="lead in" style="--d:2">給負責維護網站的人看。「儲存」= 改說明檔 + 執行 <code>optimize</code>；「發布」= <code>git commit</code> + <code>git push</code>。</p>
+  <div class="behind in" style="--d:3">
+    <div class="card"><div class="folder"></div><b>raw_pic + content/*.md</b><div class="small">原圖（Synology）＋說明檔<br>（更新工具寫這裡）</div></div>
+    <div class="arrow"><i></i></div>
+    <div class="card"><div class="folder"></div><b>docs/</b><div class="small">optimize 產生 WebP<br>和 data/*.js</div></div>
+    <div class="arrow"><i style="--dd:1.2s"></i></div>
+    <div class="card"><div class="folder"></div><b>GitHub Pages</b><div class="small">發布後自動上線<br>（main 分支 /docs）</div></div>
+  </div>
+  <div class="term in" style="--d:4"><button class="copy" onclick="copyTerm(this)">複製</button><span class="c"># 不用工具也可以：直接改 content/ 的說明檔，再執行</span>
+uv run lct-web optimize
+<span class="c"># 打開更新工具（和雙擊 更新網站.command 一樣）；新電腦安裝方式見 README.md</span>
+uv run lct-web admin</div>
+</div>
+
+</div>
+
+<div id="hint">← → 換頁</div>
+<div id="nav">
+  <button id="prev" title="上一頁（←）"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <span id="page"></span>
+  <button id="next" title="下一頁（→）"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+<div id="bar"></div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+function fit() {
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle('on', j === cur));
+  document.getElementById('page').textContent = `${cur + 1} / ${slides.length}`;
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === slides.length - 1;
+  document.getElementById('bar').style.width = `${(cur + 1) / slides.length * 100}%`;
+  history.replaceState(null, '', '#' + (cur + 1));
+}
+document.getElementById('prev').onclick = () => show(cur - 1);
+document.getElementById('next').onclick = () => show(cur + 1);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+addEventListener('wheel', e => { if (Math.abs(e.deltaY) < 30 || fit._lock) return; fit._lock = true; setTimeout(() => fit._lock = false, 600); show(cur + (e.deltaY > 0 ? 1 : -1)); }, {passive: true});
+addEventListener('resize', fit);
+fit();
+show((parseInt(location.hash.slice(1)) || 1) - 1);
+
+function copyTerm(btn) {
+  const text = btn.parentNode.innerText.replace(/^複製\s*/, '').split('\n').filter(l => !l.trim().startsWith('#')).join('\n').trim();
+  navigator.clipboard.writeText(text).then(() => { btn.textContent = '已複製'; setTimeout(() => btn.textContent = '複製', 1500); });
+}
+</script>
+</body>
+</html>

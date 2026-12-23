@@ -1,0 +1,209 @@
+{
+  "main": {
+    "id": "172a2f3d3976c1f4",
+    "type": "split",
+    "children": [
+      {
+        "id": "9f3a138126a4c898",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "352422adccd235d2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "workflow.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "workflow"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "52b261058f3cd217",
+    "type": "split",
+    "children": [
+      {
+        "id": "6731b71604a6d904",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4dcf95b0e3fde625",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "檔案瀏覽器"
+            }
+          },
+          {
+            "id": "f520ddd4d03cc075",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜尋"
+            }
+          },
+          {
+            "id": "25588f95b4c1affa",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "書籤"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "32d3b74170bbbb51",
+    "type": "split",
+    "children": [
+      {
+        "id": "ab2102e1a8ce850c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1adec2c97fa3bc27",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "workflow.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向連結"
+            }
+          },
+          {
+            "id": "e462a92d42f1afcd",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "workflow.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "對外連結"
+            }
+          },
+          {
+            "id": "a9dca60cdcddfbcd",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "標籤"
+            }
+          },
+          {
+            "id": "8b52951f7f1f289f",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "所有屬性"
+            }
+          },
+          {
+            "id": "8bcd9c4edd7b49ea",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "workflow.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大綱"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:開啟快速切換": false,
+      "graph:查看關聯圖": false,
+      "canvas:建立新畫布": false,
+      "daily-notes:開啟今天的每日筆記": false,
+      "templates:插入模板": false,
+      "command-palette:開啟命令面板": false,
+      "bases:建立新的 base": false
+    }
+  },
+  "active": "4dcf95b0e3fde625",
+  "lastOpenFiles": [
+    "使用說明.html.tmp.19372.fc6d54bdcfb8",
+    "使用說明.html",
+    "使用說明.html.tmp.19372.2dfa9be9f271",
+    "README.md.tmp.19372.9d684068a4de",
+    "src/lct_web/admin.py.tmp.19372.24164605f9f6",
+    "src/lct_web/admin_static/index.html.tmp.19372.084ee19bb550",
+    "sedeywIrR",
+    "更新網站.bat",
+    "更新網站.bat.tmp.19372.2de4a8c3df50",
+    "更新網站.command",
+    "更新網站.command.tmp.19372.280ddcb9764e",
+    "設計.md",
+    "content/publications.md",
+    "content/instruments.md",
+    "setting.md"
+  ]
+}

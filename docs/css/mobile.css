@@ -25,6 +25,30 @@
   transition: transform .25s, opacity .25s;
 }
 
+/* ── 中英切換（js/i18n.js，2026-12-18）──────────
+   按鈕放在導覽列最右邊；桌機：nav-links 靠右、按鈕接在後面
+   手機：按鈕在漢堡選單左邊                          */
+.nav-inner .nav-links { margin-left: auto; }
+.lang-toggle {
+  margin-left: 28px;
+  font-family: 'Space Grotesk', 'Noto Sans TC', 'Segoe UI', sans-serif;
+  font-size: 11px; letter-spacing: .12em; line-height: 1;
+  color: inherit; background: transparent;
+  border: 1px solid currentColor; border-radius: 20px;
+  padding: 6px 12px; cursor: pointer; opacity: .7;
+  transition: opacity .2s, background .2s;
+  white-space: nowrap;
+}
+.lang-toggle:hover { opacity: 1; }
+
+/* 中文版字體：英文字仍用 Didot／Times，中文字用 Noto Serif TC（i18n.js 只在中文版載入） */
+html.lang-zh {
+  --font-d: 'GFS Didot', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --font-b: 'Times New Roman', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+}
+/* 中文沒有斜體，瀏覽器硬斜會很難看 */
+html.lang-zh .hero-sub { font-style: normal; }
+
 /* ════════════════════════════════════════════
    768 px and below
 ════════════════════════════════════════════ */
@@ -33,7 +57,8 @@
   /* ── NAV ──────────────────────────────────── */
   #navbar { padding: 0 20px; }
 
-  .nav-burger { display: flex !important; }
+  .nav-burger { display: flex !important; order: 3; }
+  .lang-toggle { order: 2; margin-left: auto; margin-right: 16px; }
 
   .nav-links {
     display: none !important;
@@ -103,7 +128,7 @@
   }
   .hero-scene {
     width: 100% !important;
-    height: 280px !important;
+    height: 360px !important;   /* WebGL 晶體＋底部圖例（2026-12-18 由 280 加高） */
     min-width: 0 !important;
     flex: none !important;
   }
@@ -197,5 +222,6 @@
 
   /* Hero — small phones */
   .hero-row { padding: 76px 16px 28px !important; }
-  .hero-scene { height: 240px !important; }
+  .hero-scene { height: 320px !important; }
+  .hs-legend { gap: 6px; font-size: 10px; }
 }
