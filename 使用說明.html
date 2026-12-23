@@ -191,8 +191,8 @@ h3{font-size:22px;margin:0 0 8px}
     <div>
       <div class="num in" style="--d:1">1</div>
       <h2 class="in" style="--d:2">打開更新工具</h2>
-      <p class="in" style="--d:3">雙擊專案資料夾裡的 <code>更新網站.command</code>，瀏覽器會自動打開更新工具。</p>
-      <p class="in" style="--d:4">Mac 第一次打開時要<b>按右鍵 →「打開」</b>，之後雙擊就可以。<br>Windows 電腦用 <code>更新網站.bat</code>。</p>
+      <p class="in" style="--d:3">雙擊專案資料夾裡的 <code>更新網站.bat</code>，瀏覽器會自動打開更新工具。</p>
+      <p class="in" style="--d:4">如果出現「Windows 已保護您的電腦」，按<b>「其他資訊」→「仍要執行」</b>。</p>
       <p class="small in" style="--d:5">用完直接關掉跳出來的終端機視窗。</p>
     </div>
     <div class="in" style="--d:3;position:relative">
@@ -204,7 +204,7 @@ h3{font-size:22px;margin:0 0 8px}
           <div><div class="folder"></div>raw_pic</div>
           <div style="grid-column:2;border:2px solid var(--blue);border-radius:14px;padding:12px 6px;position:relative">
             <div class="badge b" style="width:48px;height:48px;margin:0 auto 8px"><svg viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M5 3l14 9-14 9z"/></svg></div>
-            <b>更新網站.command</b>
+            <b>更新網站.bat</b>
             <div class="cursor" style="right:20px;bottom:14px"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z"/></svg></div>
           </div>
         </div>
@@ -359,7 +359,7 @@ h3{font-size:22px;margin:0 0 8px}
     <div class="grid3" style="margin-top:0">
       <div class="tip in" style="--d:3"><h3>儲存 ≠ 上線</h3><p>沒按「發布」之前，線上網站完全不會變。改錯了就再改一次。</p></div>
       <div class="tip in" style="--d:4"><h3>刪除不會真的刪掉</h3><p>刪掉的照片會搬到 <code>.cache/trash/</code>；每次儲存前也會自動備份說明檔。</p></div>
-      <div class="tip warn in" style="--d:5"><h3>兩台電腦都能改</h3><p>Mac 和 Windows 都可以用。工具打開時會先下載最新版本；在另一台剛放照片的話，<b>等 Synology 同步完再發布</b>（工具會提醒）。</p></div>
+      <div class="tip warn in" style="--d:5"><h3>兩台電腦都能改</h3><p>每台 Windows 電腦都可以用。工具打開時會先下載最新版本；在另一台剛放照片的話，<b>等 Synology 同步完再發布</b>（工具會提醒）。</p></div>
     </div>
   </div>
 </div>
@@ -392,7 +392,7 @@ h3{font-size:22px;margin:0 0 8px}
   </div>
   <div class="term in" style="--d:4"><button class="copy" onclick="copyTerm(this)">複製</button><span class="c"># 不用工具也可以：直接改 content/ 的說明檔，再執行</span>
 uv run lct-web optimize
-<span class="c"># 打開更新工具（和雙擊 更新網站.command 一樣）；新電腦安裝方式見 README.md</span>
+<span class="c"># 打開更新工具（和雙擊 更新網站.bat 一樣）；新電腦安裝方式見 README.md</span>
 uv run lct-web admin</div>
 </div>
 

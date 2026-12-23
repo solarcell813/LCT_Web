@@ -68,7 +68,7 @@
 ## 更新工具（`uv run lct-web admin`，2026-12-10 起）
 - 介面：`src/lct_web/admin_static/index.html`；說明頁：根目錄 `使用說明.html`。兩者都依 `設計.md`（底色 paper／paper2、強調色只用 blue + orange、卡片圓角 20px／2px 邊框／無陰影、Noto Sans TC）
 - 與網站本身（rose／teal／tuscany）的配色無關，只給內部使用
-- 啟動檔：Mac `更新網站.command`（LF、需執行權限）、Windows `更新網站.bat`（CRLF），由 `.gitattributes` 固定換行
+- 啟動檔：Windows `更新網站.bat`（CRLF），由 `.gitattributes` 固定換行。2026-12-23 起只在 Windows 作業，Mac 的 `更新網站.command`（LF）保留但不使用
 - 只綁 127.0.0.1:8765；POST 需帶 `X-LCT: 1` 標頭（擋跨站請求）
 - 類別與欄位定義在 `admin.py` 的 `TYPES`；新增頁面或欄位時要同步修改
 

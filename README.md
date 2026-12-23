@@ -6,9 +6,9 @@ Chieh-Ting Lin's Lab 的網站。網站放在 `docs/`，由 GitHub Pages 發布�
 
 ---
 
-## 日常更新（實驗室的 Mac）
+## 日常更新（Windows）
 
-1. 雙擊專案資料夾裡的 **`更新網站.command`**，瀏覽器會自動打開更新工具
+1. 雙擊專案資料夾裡的 **`更新網站.bat`**，瀏覽器會自動打開更新工具
 2. 選類別：成員／活動／新聞／儀器／論文
 3. 按「新增」或「修改」→ 填資料、放照片 → 按 **儲存**
    - 儲存後，這台電腦上的網站會自動更新（壓縮照片、產生資料檔）
@@ -32,19 +32,21 @@ Chieh-Ting Lin's Lab 的網站。網站放在 `docs/`，由 GitHub Pages 發布�
 
 ---
 
-## 第一次安裝（新的 Mac）
+## 第一次安裝（新的 Windows 電腦）
 
-在「終端機」App 裡依序執行：
+打開 **PowerShell** 依序執行：
 
-```bash
-# 1. 安裝 git（會跳出視窗，按「安裝」）
-xcode-select --install
+```powershell
+# 1. 安裝 git
+winget install --id Git.Git -e --source winget
 
 # 2. 安裝 uv（Python 管理工具）
-curl -LsSf https://astral.sh/uv/install.sh | sh
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# 裝完 1、2 後，把 PowerShell（和 VS Code）關掉重開，再繼續
 
 # 3. 下載網站專案（放在桌面）
-cd ~/Desktop
+cd $HOME\Desktop
 git clone https://github.com/solarcell813/LCT_Web.git
 cd LCT_Web
 
@@ -57,17 +59,16 @@ git config user.email "實驗室的信箱"
 6. **登入 GitHub（讓「發布」可以上傳）**
    - 到 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
    - Repository access 選 `LCT_Web`；Permissions → Contents 選 **Read and write**
-   - 回到終端機執行 `git push`，Username 打 GitHub 帳號、Password 貼上剛剛的 token。Mac 會記住，之後不用再輸入
-7. 第一次打開 `更新網站.command`：**按右鍵 →「打開」→「打開」**（Mac 會擋下網路下載的程式，之後雙擊就可以）
-   - 如果出現「沒有權限」，在終端機執行一次 `chmod +x ~/Desktop/LCT_Web/更新網站.command`
+   - 回到 PowerShell 執行 `git push`，跳出登入視窗時選用瀏覽器登入 GitHub，或貼上剛剛的 token。Windows 會記住，之後不用再輸入
+7. 雙擊 `更新網站.bat` 打開更新工具。如果出現「Windows 已保護您的電腦」，按「其他資訊」→「仍要執行」
 
-Windows 電腦用 `更新網站.bat`，安裝步驟相同（uv 改用 `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"` 安裝）。
+> 專案裡的 `更新網站.command` 是舊的 Mac 啟動檔，目前不使用。
 
 ---
 
 ## 兩台電腦都能編輯（原圖放 Synology）
 
-Mac 和 Windows 都可以用更新工具編輯。說明檔和網站檔案透過 GitHub 同步（工具會自動處理），**原圖透過 Synology Drive 雙向同步**。
+每台 Windows 電腦都可以用更新工具編輯。說明檔和網站檔案透過 GitHub 同步（工具會自動處理），**原圖透過 Synology Drive 雙向同步**。
 
 工具會自動做的事：
 - 打開時先從 GitHub 下載最新版本，下載完才打開瀏覽器
@@ -81,20 +82,20 @@ Mac 和 Windows 都可以用更新工具編輯。說明檔和網站檔案透過 
 1. 在 NAS 上建一個共用資料夾裡的 `LCT_raw_pic`
 2. 兩台都安裝 **Synology Drive Client**，新增「同步任務」：NAS 端選 `LCT_raw_pic`，電腦端選一個本機資料夾（例如 `文件/LCT_raw_pic`）
    - **只同步原圖資料夾，不要把整個 `LCT_Web` 專案放進同步**（`.git` 被兩邊同時同步可能會壞掉）
-   - Mac 如果有「隨選同步（On-demand）」選項，對這個資料夾關掉，讓原圖實際存在電腦上
+   - 如果有「隨選同步（On-demand）」選項，對這個資料夾關掉，讓原圖實際存在電腦上
 3. **第一台（現在有原圖的電腦）**：在專案資料夾執行（`--copy` 會把現有的 `raw_pic/` 複製到同步資料夾，再由 Synology 上傳到 NAS）：
    ```bash
    uv run lct-web raw "C:\Users\<帳號>\Documents\LCT_raw_pic" --copy
    ```
-4. **另一台**：等 Synology 同步完成，執行（Mac 的路徑可以在 Finder 把資料夾拖進終端機取得）：
+4. **另一台**：等 Synology 同步完成，執行（路徑可以在檔案總管對資料夾按右鍵 →「複製路徑」取得）：
    ```bash
-   uv run lct-web raw "~/Documents/LCT_raw_pic"
+   uv run lct-web raw "C:\Users\<帳號>\Documents\LCT_raw_pic"
    ```
 5. 確認：`uv run lct-web raw` 會顯示目前的位置和狀態
 
 設定存在 `local_settings.json`（不進 git），每台電腦可以不同路徑。設定好之後，專案裡舊的 `raw_pic/` 可以留著當備份，或刪掉。
 
-> 兩台都一定在實驗室網路內的話，也可以不裝 Drive Client，直接把 NAS 掛成網路磁碟（Windows「連線網路磁碟機」、Mac Finder「連接伺服器」），`raw` 指向掛載的路徑。缺點是離開實驗室網路就不能用。
+> 兩台都一定在實驗室網路內的話，也可以不裝 Drive Client，直接把 NAS 掛成網路磁碟（檔案總管 →「連線網路磁碟機」），`raw` 指向掛載的路徑。缺點是離開實驗室網路就不能用。
 
 ### 注意
 - 在另一台電腦剛新增照片後，**等 Synology 同步完成**再發布（工具會提醒）
@@ -114,7 +115,7 @@ Mac 和 Windows 都可以用更新工具編輯。說明檔和網站檔案透過 
 | 發布失敗 | 修改都還在這台電腦上，不會遺失。把錯誤訊息截圖給負責網站的人 |
 | 儲存後出現「腳本的提醒」 | 通常是舊照片沒有用到之類的提示，不影響網站；看不懂就忽略 |
 | 照片上傳失敗 | 支援 jpg、png、heic（iPhone）、webp、tif；檔案損壞會被拒絕 |
-| 雙擊沒反應／一閃就關 | 確認第一次安裝的 2（uv）有完成；或在終端機進入專案資料夾執行 `uv run lct-web admin` 看錯誤訊息 |
+| 雙擊沒反應／一閃就關 | 確認第一次安裝的 2（uv）有完成，並重開過 PowerShell；或在 PowerShell 進入專案資料夾執行 `uv run lct-web admin` 看錯誤訊息 |
 | 工具已經開著又雙擊 | 不會開第二個，直接打開原本的頁面 |
 
 ---
