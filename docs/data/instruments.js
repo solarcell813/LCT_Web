@@ -244,7 +244,7 @@ window.INSTRUMENTS = [
       "value": "Interface energy alignment"
      }
     ],
-    "name_zh": "凱文探針（APS04）",
+    "name_zh": "克爾文探針（APS04）",
     "summary_zh": "UV 光源（3.4–9.0 eV）。量測功函數、接觸電位差（CPD）與表面電位分布，研究異質接面的能階對齊。",
     "detail_zh": "KP Technology APS04 使用 UV 光源（3.4–9.0 eV），以次 meV 解析度量測絕對功函數與接觸電位差（CPD）。表面電位分布圖可呈現費米能階的局部變化，有助理解介面的電荷萃取與復合。異質接面（ETL／鈣鈦礦、鈣鈦礦／HTL）的能階對齊研究，可指引高效率元件各層的優化；搭配光電子能譜，可完整描繪元件的能階分布。"
    }

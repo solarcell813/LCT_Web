@@ -87,6 +87,7 @@
 ## 網站 icon 與搜尋引擎資料（2026-12-31 起，網址 https://lctlab.org）
 - Icon：沿用 LCT DataHub 的八面體 logo（`front/front/components/ui.py` 的 `mark()`），線條 `#111111`、一面填橘 `#F26B1D`；PNG／ICO 底色 `#F8F8F8` 圓角方塊，小尺寸線條加粗
 - 檔案：`docs/icon.svg`（透明底，深色模式線條變白）、`docs/favicon.ico`（16／32／48）、`docs/icon-192.png`、`docs/apple-touch-icon.png`（180，滿版無圓角）
+- 導覽列左上角用同一個八面體（`.logo-mark`，內嵌 SVG，高 28px，線條用 `currentColor` 跟著導覽列變白／變深），取代原本的「C·T」文字
 - 每頁 `<head>` 都有 description、canonical、icon 連結；首頁另有 WebSite 結構化資料
 - canonical 用不含 `.html` 的網址（Cloudflare 會把 `/team.html` 轉到 `/team`）
 - 新增頁面時要補上同樣的標籤，並加進 `docs/sitemap.xml`

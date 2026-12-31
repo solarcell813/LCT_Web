@@ -68,9 +68,9 @@
     'National Chung Hsing University<br>Department of Chemical Engineering': '國立中興大學<br>化學工程學系',
     'Optoelectronic Materials and Photochemistry': '光電材料與光化學',
     'We investigate next-generation photovoltaics—perovskite and organic solar cells— with a focus on stability, efficiency, and scalable device fabrication.':
-      '我們研究新世代太陽光電──鈣鈦礦與有機太陽能電池，聚焦於元件的穩定性、效率，以及可放大量產的製程。',
+      '致力於新一代光電材料領域 ─ 鈣鈦礦與有機光伏材料，聚焦元件表現、穩定性，並持續朝向商業化量產的目標前進。',
     'Our Research': '研究成果',
-    'Meet the Team': '認識成員',
+    'Meet the Team': '團隊成員',
     'Scroll': '向下捲動',
     'ABX₃ Perovskite Structure': 'ABX₃ 鈣鈦礦結構',
     'ABX₃ Perovskite · Unit Cell': 'ABX₃ 鈣鈦礦 · 單位晶胞',
@@ -90,11 +90,9 @@
     'Photocatalytic hydrogen generation for clean energy production': '光催化產氫，生產潔淨能源',
     'Underwater photoelectronics for optical sensing and communication': '水下光電元件，應用於光學感測與通訊',
     'Perovskite / organic tandem solar cells exceeding single-junction limits': '鈣鈦礦／有機疊層太陽能電池，突破單接面效率極限',
-    'Lunar agriculture lighting — photovoltaics for space exploration': '月球農業照明──服務太空探索的太陽光電',
+    'Lunar agriculture lighting — photovoltaics for space exploration': '月壤種植照明──服務太空探索的太陽光電',
     'About the Lab': '關於實驗室',
-    'Explore Our Work': '探索我們的工作',
-    "From peer-reviewed publications to state-of-the-art instruments, from a passionate team of researchers to a vibrant lab culture— explore the different dimensions of Chieh-Ting Lin's Lab below.":
-      "從同儕審查的論文到先進的儀器設備，從充滿熱忱的研究團隊到活躍的實驗室文化──在下方認識 Chieh-Ting Lin's Lab 的各個面向。",
+    'Explore Our Work': '了解更多',
     'Members': '成員',
     "Our findings are published in leading peer-reviewed journals, covering material science, device physics, and optoelectronics. These publications stand as a testament to our team's expertise and commitment to scientific excellence.":
       '我們的研究成果發表於各領域頂尖的同儕審查期刊，涵蓋材料科學、元件物理與光電領域，展現團隊的專業與對卓越科學的堅持。',
@@ -176,7 +174,7 @@
     'Our instruments are available for external users from academia and industry. Please complete the online booking form to request access, and our team will respond within 2–3 business days to confirm availability and scheduling.':
       '本實驗室儀器開放學術界與產業界的外部使用者申請。請填寫線上預約表單，我們會在 2–3 個工作天內回覆，確認可用時段與排程。',
     '* Priority access for NCHU affiliates. External requests subject to availability.': '* 中興大學校內使用者優先；校外申請視儀器空檔安排。',
-    'Request Instrument Access →': '申請使用儀器 →',
+    'Request Instrument Access →': '儀器借用與委測 →',
 
     // 聯絡我們
     'Get In Touch': '與我們聯繫',
