@@ -56,7 +56,7 @@
     'Advancing photovoltaic science': '推進太陽光電科學',
 
     // 分頁標題
-    "Home — Chieh-Ting Lin's Lab": "首頁 — Chieh-Ting Lin's Lab",
+    "Chieh-Ting Lin's Lab 林玠廷實驗室 — Perovskite & Organic Solar Cells, NCHU": "林玠廷實驗室 Chieh-Ting Lin's Lab — 鈣鈦礦與有機太陽能電池，國立中興大學",
     "Team — Chieh-Ting Lin's Lab": "研究團隊 — Chieh-Ting Lin's Lab",
     "Instruments — Chieh-Ting Lin's Lab": "儀器設備 — Chieh-Ting Lin's Lab",
     "Publications — Chieh-Ting Lin's Lab": "論文發表 — Chieh-Ting Lin's Lab",
@@ -129,7 +129,6 @@
     'Ph.D.': '博士生',
     'Master': '碩士生',
     'Undergraduate': '大學部',
-    'View Profile': '個人資料',
     'Alumni': '校友',
     'Past Members': '歷屆成員',
 

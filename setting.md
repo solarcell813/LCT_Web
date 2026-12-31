@@ -84,6 +84,14 @@
 - 高度：桌機 520px；手機 360px（≤768）、320px（≤480）
 - 不支援 WebGL 時顯示文字「ABX₃ Perovskite Structure」；支援 `prefers-reduced-motion`
 
+## 網站 icon 與搜尋引擎資料（2026-12-31 起，網址 https://lctlab.org）
+- Icon：沿用 LCT DataHub 的八面體 logo（`front/front/components/ui.py` 的 `mark()`），線條 `#111111`、一面填橘 `#F26B1D`；PNG／ICO 底色 `#F8F8F8` 圓角方塊，小尺寸線條加粗
+- 檔案：`docs/icon.svg`（透明底，深色模式線條變白）、`docs/favicon.ico`（16／32／48）、`docs/icon-192.png`、`docs/apple-touch-icon.png`（180，滿版無圓角）
+- 每頁 `<head>` 都有 description、canonical、icon 連結；首頁另有 WebSite 結構化資料
+- canonical 用不含 `.html` 的網址（Cloudflare 會把 `/team.html` 轉到 `/team`）
+- 新增頁面時要補上同樣的標籤，並加進 `docs/sitemap.xml`
+- 首頁標題改成「Chieh-Ting Lin's Lab 林玠廷實驗室 — Perovskite & Organic Solar Cells, NCHU」；老師中文姓名「林玠廷」只放在標題、description 與結構化資料，改標題要同步改 `i18n.js` 的 DICT
+
 ## 中英切換（2026-12-18 起，`docs/js/i18n.js`）
 - 每頁 `<head>` 載入 `js/i18n.js`；導覽列最右邊的按鈕（英文版顯示「中文」、中文版顯示「EN」），選擇存在 localStorage `lct-lang`，沒選過就依瀏覽器語言
 - **頁面固定文字**：英文原文 → `i18n.js` 的 `DICT` 查中文（比對前合併空白）。改了英文原文要同步改 DICT 的 key，不然會變回英文

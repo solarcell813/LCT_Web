@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Team — Chieh-Ting Lin's Lab</title>
+<meta name="description" content="Meet the members of Chieh-Ting Lin&#x27;s Lab (林玠廷實驗室), Department of Chemical Engineering, National Chung Hsing University (NCHU), Taiwan.">
+<link rel="canonical" href="https://lctlab.org/team">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=GFS+Didot&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
@@ -270,24 +276,12 @@ footer{
   grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
   gap:36px;
 }
-.mem-card{cursor:pointer;}
 .mem-photo{
   aspect-ratio:3/4;width:100%;
   position:relative;overflow:hidden;
   margin-bottom:16px;border:1px solid var(--border);
 }
 .mem-photo .ph{width:100%;height:100%;}
-.mem-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top, var(--teal) 0%, transparent 55%);
-  opacity:0;transition:opacity .3s;
-  display:flex;align-items:flex-end;padding:20px;
-}
-.mem-card:hover .mem-overlay{opacity:1;}
-.mem-overlay-text{
-  font-size:11px;color:rgba(255,255,255,.7);
-  letter-spacing:.1em;text-transform:uppercase;
-}
 .mem-photo-img{width:100%;height:100%;object-fit:cover;
   transition:transform .4s cubic-bezier(.22,1,.36,1);}
 .mem-card:hover .mem-photo-img, .mem-card:hover .ph{transform:scale(1.04);}
@@ -449,7 +443,7 @@ footer{
       <div class="mem-card reveal stagger-${i % 5 + 1}" data-r="${m.group}">
         <div class="mem-photo">${m.img
           ? img(m, 800, 'class="mem-photo-img" sizes="(max-width: 600px) 100vw, 300px"')
-          : '<div class="ph"></div>'}<div class="mem-overlay"><span class="mem-overlay-text">${LCT.t('View Profile')}</span></div></div>
+          : '<div class="ph"></div>'}</div>
         <div class="mem-name">${esc(m.name)}</div>
         <div class="mem-role">${esc(m.role)}</div>
         <span class="mem-badge ${m.group}">${esc(m.badge)}</span>

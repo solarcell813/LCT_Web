@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lctlab.org/sitemap.xml
