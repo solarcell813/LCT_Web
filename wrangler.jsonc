@@ -1,0 +1,8 @@
+// Cloudflare Workers 部署設定：把 docs/ 當作靜態網站上傳
+{
+  "name": "lct-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./docs"
+  }
+}
